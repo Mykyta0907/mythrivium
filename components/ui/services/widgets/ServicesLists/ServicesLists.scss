@@ -1,0 +1,103 @@
+@use '../../../../../styles/layout' as *;
+
+
+.services-list {
+    display: flex;
+    width: 400px;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+
+    @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+        width: 160px;
+    }
+    @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+        width: 120px;
+        gap: 1.5rem;
+    }
+
+    .services-first-art {
+        position: relative;
+        overflow: hidden;
+        width: 220px;
+        height: 120px;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 180px;
+            height: 110px;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            width: 140px;
+            height: 120px;
+        }
+
+        .first-art-photo {
+            position: absolute;
+            top: -9rem;
+            width: 100%;
+            height: 220px;
+        }
+    }
+
+    .services-last-art {
+        position: relative;
+        overflow: hidden;
+        width: 220px;
+        height: 120px;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 180px;
+            height: 110px;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            width: 140px;
+            height: 120px;
+        }
+
+        .last-art-photo {
+            position: absolute;
+            top: 1.7rem;
+            width: 100%;
+            height: 220px;
+        }
+    }
+
+    .item-container {
+        text-align: right;
+
+        .item-l-txt {
+            font-size: 1.3rem;
+        }
+
+        .item-content {
+            margin-top: 2rem;
+
+            @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                margin-top: 1.5rem;
+            }
+
+
+            .item-s-txt {
+                font-size: 1rem;
+
+                @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+                    font-size: 0.8rem;
+                }
+            }
+        }
+    }
+
+    .services-art {
+        width: 220px;
+        height: 220px;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 180px;
+            height: 180px;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            width: 140px;
+            height: 140px;
+        }
+    }
+}

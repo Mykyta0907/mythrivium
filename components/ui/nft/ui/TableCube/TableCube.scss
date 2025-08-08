@@ -1,0 +1,143 @@
+
+.first-cube {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 85%;
+    height: 100vh;
+    border: #AA7F12 1px solid;
+    border-bottom: none;
+    border-top: none;
+
+
+    .twoD-art {
+        display: flex;
+        flex-direction: column;
+        width: 160px;
+        height: 160px;
+        gap: 0.5rem;
+        position: relative;
+        top: -9rem;
+        right: 1rem;
+
+        .twoD-photo {
+            width: 160px;
+            height: 160px;
+        }
+    }
+
+    .nft-collection-art {
+        display: flex;
+        flex-direction: column;
+        width: 160px;
+        height: 160px;
+        gap: 0.5rem;
+        position: relative;
+        top: -10rem;
+        left: 1rem;
+
+        .nft-collection-photo {
+            width: 160px;
+            height: 160px;
+        }
+    }
+
+    .second-cube {
+        display: flex;
+        align-items: center;
+        position: relative;
+        justify-content: center;
+        flex-direction: row;
+        width: 700px;
+        height: 700px;
+        border: #AA7F12 1px solid;
+
+        .nft-animated-art {
+            display: flex;
+            width: 160px;
+            height: 160px;
+            gap: 0.5rem;
+            flex-direction: row;
+            position: relative;
+            top: 16.9rem;
+            right: 0.6rem;
+            text-align: left;
+
+            .nft-animated-photo {
+                width: 160px;
+                height: 100%;
+            }
+        }
+
+        .nfts-games-art {
+            display: flex;
+            flex-direction: row;
+            width: 170px;
+            height: 170px;
+            gap: 0.5rem;
+            position: absolute;
+            left: 20rem;
+            top: 0;
+            text-align: left;
+
+            .nfts-games-photo {
+                width: 170px;
+                height: 170px;
+            }
+        }
+
+        .threeD-art {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 160px;
+            height: 160px;
+            position: relative;
+            top: 15.2rem;
+            left: 0.6rem;
+            text-align: left;
+
+            .threeD-photo {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        .third-cube {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 360px;
+            height: 360px;
+            border: #AA7F12 1px solid;
+
+            .nft-rotatable-photo {
+                display: flex;
+                flex-direction: column;
+                width: 160px;
+                height: 160px;
+                position: relative;
+                bottom: 1.3rem;
+                right: 1.5rem;
+                gap: 0.5rem;
+
+                .nft-rotatable-art {
+                    width: 150px;
+                    height: 150px;
+                }
+            }
+
+            .last-cube {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 150px;
+                height: 150px;
+                border: #AA7F12 1px solid;
+                position: relative;
+                right: 2.1rem;
+            }
+        }
+    }
+}

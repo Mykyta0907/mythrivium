@@ -1,0 +1,41 @@
+@use '../../../../../styles/layout' as *;
+
+.mobile-contacts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    margin-top: 8rem;
+
+    @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+        margin-top: 10rem;
+    }
+
+    .mobile-form-header {
+        width: 420px;
+        height: 100px;
+        text-align: center;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+            width: 200px;
+            height: 50px;
+        }
+        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+            width: 200px;
+            height: 80px;
+        }
+
+        .form-txt {
+            font-size: 1.5rem;
+
+            @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+                font-size: 1rem;
+            }
+            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                font-size: .8rem;
+            }
+        }
+    }
+}

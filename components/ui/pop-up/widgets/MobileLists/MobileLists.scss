@@ -1,0 +1,33 @@
+@use '../../../../../styles/layout' as *;
+
+
+.mobile-pop-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    gap: 3rem;
+    height: 400px;
+
+    @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint){
+        height: 370px;
+    }
+    @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint){
+        height: 250px;
+    }
+
+    .mobile-pop-item {
+        width: 400px;
+        height: 100%;
+        transform: translateX(10%);
+        transform-origin: center center;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint){
+            width: 350px;
+        }
+        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint){
+            transform: translateX(5%);
+            width: 250px;
+        }
+    }
+}
