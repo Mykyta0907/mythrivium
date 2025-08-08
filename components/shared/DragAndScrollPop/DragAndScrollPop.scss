@@ -1,0 +1,25 @@
+@use '../../../styles/layout' as *;
+
+.pop-drag-container {
+    display: flex;
+    width: 50%;
+    height: 100%;
+    margin-top: 2rem;
+    overflow-x: auto;
+    user-select: none;
+    cursor: grab;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:active {
+        cursor: grabbing;
+    }
+
+    @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint){
+        width: 70%;
+    }
+}

@@ -1,0 +1,24 @@
+@use '../../../../styles/layout' as *;
+
+.social-list {
+    display: flex;
+    flex-direction: column;
+    padding-left: 3rem;
+    gap: 1.2rem;
+
+    @media screen and ($mobile-second-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+        padding-left: 2rem;
+    }
+    @media screen and ($mobile-layout <= width <= $mobile-second-layout-breakpoint) {
+        padding-left: 1rem;
+    }
+}
+
+.description-list {
+    display: flex;
+    justify-content: left;
+    align-content: center;
+    gap: 1rem;
+}
+
+

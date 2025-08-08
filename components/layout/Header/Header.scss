@@ -1,0 +1,187 @@
+@use '../../../styles/layout' as *;
+@use '../../../styles/animation' as animation;
+
+.header {
+    display: flex;
+    align-content: center;
+    justify-items: center;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+
+    .nav-bar {
+        display: flex;
+        gap: 3rem;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            font-size: 1.2rem;
+
+            @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
+                font-size: 1.1rem;
+            }
+        }
+    }
+}
+
+.side-header {
+    display: flex;
+    align-items: center;
+    width: 100px;
+    height: 50px;
+    position: absolute;
+    top: 5rem;
+    right: 0;
+    bottom: 0;
+    transform: rotate(90deg);
+
+    .side-nav {
+        display: flex;
+        gap: 3rem;
+
+        .side-link {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+.header-link {
+    font-size: 2rem;
+    font-weight: 800;
+
+    @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
+        font-size: 1.6rem;
+    }
+    @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+        font-size: 1.4rem;
+    }
+}
+
+.nav-bar-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .swip-container {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+
+        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+           gap: 1rem;
+        }
+
+
+        .nav-bar-item {
+            display: flex;
+            align-items: center;
+            width: 70px;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            outline: none;
+
+            @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+                width: 48px;
+            }
+
+            .side-bar-svg {
+                width: 26px;
+                height: 26px;
+
+                @media screen and ($mobile-second-layout-breakpoint <= width <= $mobile-layout-breakpoint) {
+                    width: 22px;
+                    height: 22px;
+                }
+                @media screen and ($mobile-layout <= width <= $mobile-second-layout-breakpoint) {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+
+            .item-txt {
+                font-size: 1rem;
+                font-style: italic;
+
+                @media screen and ($mobile-second-layout-breakpoint <= width <= $mobile-layout-breakpoint) {
+                    font-size: 0.7rem;
+                }
+                @media screen and ($mobile-layout <= width <= $mobile-second-layout-breakpoint) {
+                    font-size: 0.7rem;
+                }
+            }
+        }
+    }
+
+    .side-bar-btn {
+        width: 70px;
+        background: none;
+        border: none;
+        outline: none;
+
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            width: 48px;
+        }
+
+        .side-bar-btn-svg {
+            width: 26px;
+            height: 26px;
+
+            @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+                width: 22px;
+                height: 22px;
+            }
+        }
+    }
+}
+
+.services-btn-next {
+    display: flex;
+    gap: 0.6rem;
+    position: absolute;
+    right: 2rem;
+    bottom: 1rem;
+    flex-direction: column;
+    justify-content: center;
+    background: none;
+    border: none;
+    height: 50px;
+
+    .services-btn-next-txt {
+        font-size: 0.9rem;
+        font-style: italic;
+        transform: rotate(90deg);
+    }
+}
+
+.NFT-btn-next {
+    display: flex;
+    gap: 0.5rem;
+    position: absolute;
+    right: 0.6rem;
+    bottom: 1rem;
+    flex-direction: row;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    height: 50px;
+
+    .services-btn-next-txt {
+        font-size: 0.9rem;
+        font-style: italic;
+    }
+
+    .svg-next-nft {
+        transform: rotate(-90deg);
+    }
+
+}
+
+.animated-component {
+    @include animation.animated-component;
+}
