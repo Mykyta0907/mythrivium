@@ -1,6 +1,7 @@
 "use client";
 
 
+import axios from "axios";
 import {memo, useCallback, useEffect, useRef, useState} from "react";
 import WrapperAdaptive from "@/components/shared/WrapperAdaptive/WrapperAdaptive";
 import JobsDesktop from "@/components/ui/jobs/ui/JobsDesktop/JobsDesktop";
@@ -16,29 +17,27 @@ function JobsBase () {
     const [startX, setStartX] = useState(0);
     const [scrollLeft, setScrollLeft] = useState(0);
 
-    const handleMouseDown = (e) => {
+    const handleMouseDown = useCallback((e) => {
         if (!sliderRef.current) return;
         setIsDragging(true);
         setStartX(e.pageX - sliderRef.current.offsetLeft);
         setScrollLeft(sliderRef.current.scrollLeft);
-    };
-    const handleMouseMove = (e) => {
+    }, []);
+    const handleMouseMove = useCallback((e) => {
         if (!isDragging || !sliderRef.current) return;
         e.preventDefault();
         const x = e.pageX - sliderRef.current.offsetLeft;
         const walk = (x - startX) * 1.5;
         sliderRef.current.scrollLeft = scrollLeft - walk;
-    };
+    }, [isDragging, startX, scrollLeft]);
     const handleMouseUp = useCallback(() => setIsDragging(false), []);
     const handleMouseLeave = useCallback(() => setIsDragging(false), []);
 
     async function fetchData () {
         try{
-            const res = await fetch('http://localhost:3000/api/jobs');
-            const data = await res.json();
-
-            if (data.length > 0) {
-                setItems(data);
+            const response = await axios.get('http://localhost:3000/api/jobs');
+            if (response.data.length > 0) {
+                setItems(response.data);
             } else {
                 console.error('Array is empty');
             }
@@ -53,7 +52,7 @@ function JobsBase () {
 
     return (
         <WrapperAdaptive size = {1150} mobileVersion = {
-            <JobsMobile ref={sliderRef} onMouseDown = {handleMouseDown} onMouseLeave = {handleMouseLeave}
+            <JobsMobile ref = {sliderRef} onMouseDown = {handleMouseDown} onMouseLeave = {handleMouseLeave}
                 onMouseUp = {handleMouseUp} onMouseMove = {handleMouseMove} items = {items}/>} desktopVersion = {
             <JobsDesktop firstGroup = {firstGroup} secondGroup = {secondGroup} thirdGroup = {thirdGroup}/>
         }/>

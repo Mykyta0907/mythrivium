@@ -6,19 +6,14 @@ import nftArt from "@/public/images/NFT/2 job.png";
 import nftSGamesArt from "@/public/images/NFT/509b98965b4b4b32bfef4a000f155d09ff26ed22.png";
 import threeDArt from "@/public/images/NFT/ce5798557d3bdaffd5e10fffbcb884cf3ff7ca06.png";
 import nftCollectionArt from "@/public/images/NFT/7cb21eb96e2f845a3fb637308756a0b463982faa.jpg";
-import {memo, useEffect, useState} from "react";
+import {memo} from "react";
 import Image from "next/image";
 import {motion} from "framer-motion";
 import {animationLeftToRight} from "@/lib/animationVariables";
 import './MobileCube.scss';
 
 function MobileCube () {
-    const [show, setShow] = useState(false);
 
-    useEffect(() => {
-        const timeout = setTimeout(() => setShow(true), 600)
-        return () => clearTimeout(timeout)
-    }, []);
 
     return (
         <>

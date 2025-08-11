@@ -12,19 +12,21 @@ export default function PopUpMobile ({
     onMouseUp,
     onMouseMove,
     body,
-    imagesArray
+    imagesArray,
+    itemId
 }) {
 
     return (
         <WrapperMobile name = {name}>
             <DragAndScrollPop ref = {ref} onMouseDown = {onMouseDown} onMouseLeave = {onMouseLeave}
                 onMouseUp = {onMouseUp} onMouseMove = {onMouseMove}>
-                <MobileLists imagesArray = {imagesArray}/>
+                <MobileLists itemId = {itemId} imagesArray = {imagesArray}/>
             </DragAndScrollPop>
             <DescriptionMobile body = {body}/>
         </WrapperMobile>
     )
 }
+
 
 PopUpMobile.propTypes = {
     name: PropTypes.string.isRequired,
@@ -34,5 +36,6 @@ PopUpMobile.propTypes = {
     onMouseMove: PropTypes.func.isRequired,
     ref: PropTypes.any.isRequired,
     imagesArray: PropTypes.array.isRequired,
-    body: PropTypes.string.isRequired
+    body: PropTypes.string.isRequired,
+    itemId: PropTypes.string.isRequired
 }
