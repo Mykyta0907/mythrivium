@@ -1,18 +1,14 @@
-"use client";
 
-import {memo,useCallback} from "react";
 import PropTypes from 'prop-types';
 import SocialList from "@/components/layout/Footer/SocialList/SocialList";
 import './DescriptionMobile.scss';
 
-const pages = ['/Cyber Girls', '/Cyko', '/Kittens', '/Mentals', '/Doomsday', '/Bulldogs'];
 
 export default function DescriptionMobile ({body}) {
 
 
     return (
         <article className = 'mobile-description'>
-            <p className = 'mobile-description-body'>{body}</p>
             <p className = 'mobile-description-body'>{body}</p>
             <SocialList type = 'rotated'/>
             <div className = 'mobile-description-footer'>

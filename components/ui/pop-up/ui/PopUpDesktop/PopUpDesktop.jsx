@@ -3,12 +3,12 @@ import DescriptionTable from "@/components/ui/pop-up/ui/DescriptionTable/Descrip
 import WrapperTable from "@/components/ui/pop-up/common/WrapperTable/WrapperTable";
 import PropTypes from "prop-types";
 
-export default function PopUpDesktop ({ name, body, imagesArray }) {
+export default function PopUpDesktop ({name, body, imagesArray, itemId}) {
 
 
     return (
         <WrapperTable>
-            <TableLists imagesArray = {imagesArray}/>
+            <TableLists itemId = {itemId} imagesArray = {imagesArray}/>
             <DescriptionTable name = {name} body = {body}/>
         </WrapperTable>
     )
@@ -18,5 +18,6 @@ export default function PopUpDesktop ({ name, body, imagesArray }) {
 PopUpDesktop.propTypes = {
     imagesArray: PropTypes.array.isRequired,
     name: PropTypes.string.isRequired,
-    body: PropTypes.string.isRequired
+    body: PropTypes.string.isRequired,
+    itemId: PropTypes.string.isRequired,
 }

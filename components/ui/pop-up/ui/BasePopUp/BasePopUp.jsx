@@ -1,6 +1,7 @@
 "use client";
 
 
+import axios from "axios";
 import PropTypes from 'prop-types';
 import {useEffect, useRef, useState} from 'react';
 import PopUpMobile from "@/components/ui/pop-up/ui/PopUpMobile/PopUpMobile";
@@ -35,18 +36,9 @@ export default function BasePopUp ({slug}) {
 
     async function fetchData () {
         try{
-            const [galleryRes, jobsRes] = await Promise.all([
-                fetch("http://localhost:3000/api/gallery"),
-                fetch("http://localhost:3000/api/jobs")
-            ]);
-
-            const [galleryData, jobsData] = await Promise.all([
-                galleryRes.json(),
-                jobsRes.json()
-            ]);
-
-            const foundItem = galleryData.find(item => String(item.name) === String(slug)) || null;
-            const foundDescription = jobsData.find(item => String(item.name) === String(slug)) || null;
+            const response = await axios.get("http://localhost:3000/api/gallery")
+            const foundItem = response.data.find(item => String(item.name) === String(slug)) || null;
+            const foundDescription = response.data.find(item => String(item.name) === String(slug)) || null;
 
             setItem(foundItem);
             setDescriptionItem(foundDescription);
@@ -63,28 +55,14 @@ export default function BasePopUp ({slug}) {
     if (!item) return <div>Item with id "{slug}" not found</div>;
 
     return (
-        <WrapperAdaptive
-            size={1150}
-            mobileVersion={
-                <PopUpMobile
-                    imagesArray={images}
-                    onMouseDown={handleMouseDown}
-                    onMouseLeave={handleMouseLeave}
-                    onMouseUp={handleMouseUp}
-                    onMouseMove={handleMouseMove}
-                    ref={sliderRef}
-                    name={item.name}
-                    body={descriptionItem.description}
-                />
-            }
-            desktopVersion={
-                <PopUpDesktop
-                    name={item.name}
-                    body={descriptionItem.description}
-                    imagesArray={images}
-                />
-            }
-        />
+        <WrapperAdaptive size = {1150} mobileVersion = {
+            <PopUpMobile itemId = {item._id} imagesArray = {images} onMouseDown = {handleMouseDown}
+                onMouseLeave = {handleMouseLeave} onMouseUp = {handleMouseUp} onMouseMove = {handleMouseMove}
+                ref = {sliderRef} name = {item.name} body = {descriptionItem.collectionDescription}/>
+        } desktopVersion = {
+            <PopUpDesktop itemId = {item._id} name = {item.name} body = {descriptionItem.collectionDescription}
+                imagesArray = {images}/>
+        }/>
     )
 }
 

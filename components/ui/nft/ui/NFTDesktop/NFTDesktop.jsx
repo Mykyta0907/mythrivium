@@ -1,3 +1,4 @@
+
 import WrapperNFT from "@/components/ui/nft/common/WrapperNFT/WrapperNFT";
 import TableCube from "@/components/ui/nft/ui/TableCube/TableCube";
 import Header from "@/components/layout/Header/Header";
