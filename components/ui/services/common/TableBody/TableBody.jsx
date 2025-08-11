@@ -3,32 +3,18 @@
 import PropTypes from 'prop-types';
 import {motion} from "framer-motion";
 import {animationHr} from "@/lib/animationVariables";
-import {useEffect, useState, memo} from "react";
 import './TableBody.scss';
 
-function TableBody ({firstList, secondList}) {
-    const [startHr, setStartHr] = useState(false);
+export default function TableBody ({firstList, secondList}) {
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setStartHr(true);
-        }, 500);
-
-        return () => {
-            clearTimeout(timer);
-        };
-    }, []);
 
     return (
         <div className = 'table-container-services'>
-            <motion.hr custom = {0} initial = "hidden" animate = {startHr ? "visible" : "hidden"}
-                variants = {animationHr} className = "hr"/>
+            <motion.hr custom = {0} initial = "hidden" animate = "visible" variants = {animationHr} className = "hr"/>
             {firstList}
-            <motion.hr custom = {1} initial = "hidden" animate = {startHr ? "visible" : "hidden"}
-                variants = {animationHr} className = "hr"/>
+            <motion.hr custom = {1} initial = "hidden" animate = "visible" variants = {animationHr} className = "hr"/>
             {secondList}
-            <motion.hr custom = {2} initial = "hidden" animate = {startHr ? "visible" : "hidden"}
-                variants = {animationHr} className = "hr"/>
+            <motion.hr custom = {2} initial = "hidden" animate = "visible" variants = {animationHr} className = "hr"/>
         </div>
     )
 }
@@ -39,4 +25,3 @@ TableBody.propTypes = {
 }
 
 
-export default memo(TableBody);

@@ -1,6 +1,7 @@
 
 .description {
     min-width: 400px;
+    height: 100vh;
     position: relative;
 
     .description-cross {
@@ -23,20 +24,19 @@
     }
 
     .description-body {
-        margin-top: 1.2rem;
+        margin-top: 2rem;
         font-size: 1.2rem;
         text-align: left;
         width: 350px;
-        height: 250px;
+        height: 420px;
     }
-
 
     .description-footer {
         display: flex;
         justify-content: space-between;
         width: 100%;
         position: absolute;
-        bottom: 1.5rem;
+        bottom: 0;
 
         .box-footer {
             display: flex;

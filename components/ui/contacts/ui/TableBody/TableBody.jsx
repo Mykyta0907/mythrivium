@@ -1,7 +1,5 @@
 "use client";
 
-
-import {memo, useEffect, useState} from "react";
 import {motion} from "framer-motion";
 import Image from "next/image";
 import FirstPhoto from '@/public/images/contacts/eeac1a0920d190528ca5915a890eee43af08230f.png';
@@ -11,19 +9,9 @@ import {animationLeftToRight} from "@/lib/animationVariables";
 import TableForm from "@/components/ui/contacts/ui/TableForm/TableForm";
 import './TableBody.scss';
 
-function TableBody () {
-    const [startForm, setStartForm] = useState(false);
-
-    useEffect(() => {
-        const formTimer = setTimeout(() => {
-            setStartForm(true);
-        }, 700);
-
-        return () => clearTimeout(formTimer);
-    }, []);
-
+export default function TableBody () {
     return (
-        <motion.div initial = "hidden" animate = {startForm ? "visible" : "hidden"} variants = {animationLeftToRight}
+        <motion.div initial = "hidden" animate = "visible" variants = {animationLeftToRight}
             className = 'form'>
             <div className = 'form-first-item form_layout'>
                 <Image className = 'photo-form form-first-photo' alt = 'photo-form' src = {FirstPhoto}/>
@@ -45,4 +33,3 @@ function TableBody () {
     )
 }
 
-export default memo(TableBody);

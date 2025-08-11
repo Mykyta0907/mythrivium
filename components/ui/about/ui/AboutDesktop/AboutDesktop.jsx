@@ -4,14 +4,14 @@ import BannerTable from "@/components/ui/about/ui/BannerTable/BannerTable";
 import Header from "@/components/layout/Header/Header";
 
 
-export default function AboutDesktop() {
+export default function AboutDesktop () {
     return (
         <>
             <WrapperTable>
                 <TableList/>
                 <BannerTable/>
             </WrapperTable>
-            <Header type = 'services' className = 'services-btn-next animated-component'/>
+            <Header type = 'rotable' className = 'services-btn-next animated-component'/>
         </>
     )
 }

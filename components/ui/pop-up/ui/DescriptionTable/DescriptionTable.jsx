@@ -7,13 +7,13 @@ import {memo, useCallback} from "react";
 import SocialList from '@/components/layout/Footer/SocialList/SocialList';
 import './DescriptionTable.scss';
 
-const pages = ['/Cyber Girls', '/Cyko', '/Kittens', '/Mentals', '/Doomsday', '/Bulldogs'];
-const nameItems = ['Cyber Girls', 'Cyko', 'Kittens', 'Mentals', 'Doomsday', 'Bulldogs'];
 
 function DescriptionTable ({name, body}) {
     const router = useRouter();
     const pathname = usePathname();
     const getPath = '' + decodeURIComponent(pathname.split('/').slice(2));
+    const pages = ['/Cyber Girls', '/Cyko', '/Kittens', '/Mentals', '/Doomsday', '/Bulldogs'];
+    const nameItems = ['Cyber Girls', 'Cyko', 'Kittens', 'Mentals', 'Doomsday', 'Bulldogs'];
 
     const handleNext = useCallback(() => {
         const decodedIndex = "/" + decodeURIComponent(pathname).split('/').slice(2).join('');
@@ -35,7 +35,6 @@ function DescriptionTable ({name, body}) {
     }, [pathname, router]);
     const routeToJobs = useCallback(() => {
         router.push('/jobs');
-        console.log('render jobs');
     }, [router]);
 
     function getNextPage (currentPage) {
@@ -53,7 +52,6 @@ function DescriptionTable ({name, body}) {
         <article className = 'description'>
             <h2 className = 'description-name'>{name}</h2>
             <button onClick = {routeToJobs} className = 'description-cross'>×</button>
-            <p className = 'description-body'>{body}</p>
             <p className = 'description-body'>{body}</p>
             <SocialList type = 'rotated'/>
             <div className = 'description-footer'>
