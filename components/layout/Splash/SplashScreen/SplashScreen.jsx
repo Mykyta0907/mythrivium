@@ -1,5 +1,6 @@
-import './SplashScreen.scss';
 
+
+import './SplashScreen.scss';
 
 export default function SplashScreen () {
 

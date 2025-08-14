@@ -2,43 +2,30 @@
 
 
 import PropTypes from 'prop-types';
-import {memo, useEffect, useState} from 'react';
+import {memo, useCallback} from 'react';
 import {animationBtnNext, animationLeftToRightBtn} from "@/lib/animationVariables";
 import {usePathname, useRouter} from 'next/navigation';
 import {motion} from "framer-motion";
 import './NextPageButton.scss';
 
-const pages = ['/', '/services', '/nft', '/jobs', '/about', '/contacts'];
-
 function NextPageButton ({type, className, classNameSvg}) {
-    const [starBtn, setBtnStart] = useState(false);
     const router = useRouter();
     const pathname = usePathname();
+    const pages = ['/', '/services', '/nft', '/jobs', '/about', '/contacts'];
 
-    const handleNext = () => {
+    const handleNext = useCallback(() => {
         const currentIndex = pages.indexOf(pathname);
-
         const nextIndex = (currentIndex + 1) % pages.length;
+
         router.push(pages[nextIndex]);
-    };
-
-    useEffect(() => {
-        const btnTimer = setTimeout(() => {
-            setBtnStart(true);
-        }, 700);
-
-        return () => {
-            clearTimeout(btnTimer);
-        };
-
-    }, []);
+    }, [pathname, router]);
 
     switch (type.toLowerCase()) {
 
     case 'default':
         return (
-            <motion.button onClick = {handleNext} initial = "hidden" animate = {starBtn ? "visible" : "hidden"}
-                variants = {animationBtnNext} className = 'btn-next animated-component'>
+            <motion.button onClick = {handleNext} initial = "hidden" animate = "visible" variants = {animationBtnNext}
+                className = 'btn-next animated-component'>
                 <p className = 'btn-next-txt'>next</p>
                 <svg xmlns = "http://www.w3.org/2000/svg" width = "24" height = "24" viewBox = "0 0 24 24"
                     fill = "none">
@@ -51,7 +38,7 @@ function NextPageButton ({type, className, classNameSvg}) {
 
     case 'rotated':
         return (
-            <motion.button onClick = {handleNext} initial = "hidden" animate = {starBtn ? "visible" : "hidden"}
+            <motion.button onClick = {handleNext} initial = "hidden" animate = "visible"
                 variants = {animationLeftToRightBtn} className = {className}>
                 <p className = 'services-btn-next-txt'>next</p>
                 <svg className = {classNameSvg} xmlns = "http://www.w3.org/2000/svg" width = "24" height = "24"

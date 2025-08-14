@@ -1,5 +1,26 @@
 @use '../../../styles/layout' as *;
 
+
+.scroll-container {
+    display: flex;
+    width: 90%;
+    height: 100%;
+    margin-top: 3rem;
+    overflow-x: auto;
+    user-select: none;
+    cursor: grab;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
 .pop-drag-container {
     display: flex;
     width: 50%;

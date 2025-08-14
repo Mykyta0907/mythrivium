@@ -7,7 +7,7 @@ import BaseFooter from "@/components/layout/Footer/BaseFooter/BaseFooter";
 export default function ContactsDesktop(){
     return (
         <>
-            <Header type = 'home'/>
+            <Header type = 'default'/>
             <WrapperTable>
                 <TableBody/>
             </WrapperTable>

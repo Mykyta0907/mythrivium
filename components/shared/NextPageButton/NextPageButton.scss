@@ -3,15 +3,18 @@
 
 
 .btn-next {
-    margin-top: 11%;
+    margin-top: 14%;
     margin-left: 18%;
     background: none;
     border: none;
     width: 50px;
     height: 50px;
 
-    @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout){
-        margin-left: 26%;
+    @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout) {
+        margin-left: 24%;
+    }
+    @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+        display: none;
     }
 
     .btn-next-txt {
@@ -23,3 +26,4 @@
 .animated-component {
     @include animation.animated-component;
 }
+

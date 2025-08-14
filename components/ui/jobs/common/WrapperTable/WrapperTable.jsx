@@ -17,7 +17,6 @@ export default function WrapperTable ({firstSectionItems, secondSectionItems, th
     )
 }
 
-
 WrapperTable.propTypes = {
     firstSectionItems: PropTypes.node.isRequired,
     secondSectionItems: PropTypes.node.isRequired,

@@ -7,7 +7,7 @@ export default function JobsDesktop ({firstGroup, secondGroup, thirdGroup}) {
 
     return (
         <>
-            <Header type = 'home' className = 'services-btn-next animated-component'/>
+            <Header type = 'default' className = 'services-btn-next animated-component'/>
             <WrapperTable firstSectionItems = {<TableItem group = {firstGroup}/>}
                 secondSectionItems = {<TableItem group = {secondGroup}/>}
                 thirdSectionItems = {<TableItem group = {thirdGroup}/>}/>
