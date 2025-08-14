@@ -1,6 +1,6 @@
 import AboutDesktop from "@/components/ui/about/ui/AboutDesktop/AboutDesktop";
 import AboutMobile from "@/components/ui/about/ui/AboutMobile/AboutMobile";
-import WrapperAdaptive from "@/components/shared/WrapperAdaptive/WrapperAdaptive";
+import WrapperAdaptive from "@/components/layout/WrapperAdaptive/WrapperAdaptive";
 
 
 export default function AboutBase () {

@@ -1,6 +1,5 @@
 "use client";
 
-import axios from 'axios';
 import {animationLeftToRight, animationTopToBottom} from "@/lib/animationVariables";
 import {motion} from "framer-motion";
 import {useCallback, useState} from "react";
@@ -36,7 +35,7 @@ export default function TableForm () {
 
         return Object.keys(newErrors).length === 0;
     }, [formData]);
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (!validateForm()) {
@@ -44,17 +43,26 @@ export default function TableForm () {
             return;
         }
         try{
-            const response = axios.post("http://localhost:3000/api/contacts", {
-                to: formData.email,
-                text: formData.message,
+            const response = await fetch("http://localhost:3000/api/contacts", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    to: formData.email,
+                    text: formData.message,
+                }),
             });
-            console.log(response)
+            if (!response.ok) {
+                throw new Error(`Ошибка запроса: ${response.status}`);
+            }
             setIsError(false);
             setFormData({
                 message: "",
                 email: "",
                 checkBox: false,
-            })
+            });
+
         } catch (err){
             console.error(err);
         }

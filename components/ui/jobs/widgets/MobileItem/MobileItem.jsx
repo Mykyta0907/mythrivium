@@ -26,7 +26,6 @@ function MobileItem ({group}) {
             ))}
         </ul>
     )
-
 }
 
 MobileItem.propTypes = {

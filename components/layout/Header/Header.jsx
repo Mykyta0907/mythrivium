@@ -10,22 +10,19 @@ import {animationLeftToRight, animationLeftToRightBtn} from "@/lib/animationVari
 import NextPageButton from '@/components/shared/NextPageButton/NextPageButton';
 import './Header.scss';
 
-const MotionLink = motion(Link);
-
-const pages = ['/', '/services', '/nft', '/jobs', '/about', '/contacts'];
-
-const tableNavLinks = [
-    {href: '/services', label: 'Services'},
-    {href: '/nft', label: 'NFT'},
-    {href: '/jobs', label: 'Jobs'},
-    {href: '/about', label: 'About'},
-    {href: '/contacts', label: 'Contact'}
-];
-
-function Header ({type, className, classNameSvg}) {
+function Header ({type = "default", className, classNameSvg, toggleModal}) {
     const location = usePathname();
     const router = useRouter();
     const pathname = usePathname();
+    const MotionLink = motion(Link);
+    const pages = ['/', '/services', '/nft', '/jobs', '/about', '/contacts'];
+    const tableNavLinks = [
+        {href: '/services', label: 'Services'},
+        {href: '/nft', label: 'NFT'},
+        {href: '/jobs', label: 'Jobs'},
+        {href: '/about', label: 'About'},
+        {href: '/contacts', label: 'Contact'}
+    ];
 
     const isActive = useCallback((path) => location === path, [location]);
     const handleNext = useCallback(() => {
@@ -49,7 +46,7 @@ function Header ({type, className, classNameSvg}) {
 
     switch (type.toLowerCase()) {
 
-    case 'home':
+    case "default":
         return (
             <header className = "header">
                 <Link className = 'header-link' custom = {0} href = '/'>Mythrivium</Link>
@@ -57,7 +54,7 @@ function Header ({type, className, classNameSvg}) {
                     {tableNavLinks.map((link, index) => (
                         <MotionLink style = {handleActive(link.href)} initial = "hidden"
                             variants = {animationLeftToRight} animate = "visible" key = {index} custom = {index}
-                            className = "nav-link" href = {link.href}>
+                            className = "nav-link animated-component" href = {link.href}>
                             {link.label}
                         </MotionLink>
                     ))}
@@ -65,7 +62,7 @@ function Header ({type, className, classNameSvg}) {
             </header>
         );
 
-    case 'services':
+    case "rotable":
         return (
             <>
                 <header className = "side-header">
@@ -73,7 +70,7 @@ function Header ({type, className, classNameSvg}) {
                         {tableNavLinks.map((link, index) => (
                             <MotionLink style = {handleActive(link.href)} initial = "hidden"
                                 variants = {animationLeftToRight} animate = "visible" key = {index} custom = {index}
-                                className = "side-link" href = {link.href}>
+                                className = "side-link animated-component" href = {link.href}>
                                 {link.label}
                             </MotionLink>
                         ))}
@@ -84,13 +81,13 @@ function Header ({type, className, classNameSvg}) {
             </>
         )
 
-    case 'mobile':
+    case "mobile":
         return (
             <header className = "header">
                 <Link className = 'header-link' custom = {0} href = '/'>Mythrivium</Link>
                 <div className = 'nav-bar-mobile'>
                     <div className = 'swip-container'>
-                        <button onClick = {handlePrev} className = 'nav-bar-item'>
+                        <button onClick = {handlePrev} className = 'nav-bar-item animated-component'>
                             <svg className = "side-bar-svg" xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 24 24"
                                 fill = "none">
                                 <path
@@ -99,7 +96,7 @@ function Header ({type, className, classNameSvg}) {
                             </svg>
                             <p className = 'item-txt'>prev</p>
                         </button>
-                        <button onClick = {handleNext} className = 'nav-bar-item'>
+                        <button onClick = {handleNext} className = 'nav-bar-item animated-component'>
                             <p className = 'item-txt'>next</p>
                             <svg className = "side-bar-svg" xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 24 24"
                                 fill = "none">
@@ -109,7 +106,7 @@ function Header ({type, className, classNameSvg}) {
                             </svg>
                         </button>
                     </div>
-                    <button className = 'side-bar-btn'>
+                    <button onClick = {toggleModal} className = 'side-bar-btn animated-component'>
                         <svg className = "side-bar-btn-svg" xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 24 24"
                             fill = "none">
                             <path
@@ -121,14 +118,31 @@ function Header ({type, className, classNameSvg}) {
             </header>
         )
 
+    case "modal":
+        return (
+            <>
+                <header className = "header-modal">
+                    <Link className = 'modal-link' custom = {0} href = '/'>Mythrivium</Link>
+                </header>
+                <nav className = 'modal-nav-bar'>
+                    {tableNavLinks.map((link, index) => (
+                        <MotionLink style = {handleActive(link.href)} initial = "hidden"
+                            variants = {animationLeftToRight} animate = "visible" key = {index} custom = {index}
+                            className = "nav-link animated-component" href = {link.href}>
+                            {link.label}
+                        </MotionLink>
+                    ))}
+                </nav>
+            </>
+        )
+
     default:
         return null;
-
     }
 }
 
 Header.propTypes = {
-    type: PropTypes.string.isRequired,
+    type: PropTypes.string,
     className: PropTypes.string,
     classNameSvg: PropTypes.string,
 }

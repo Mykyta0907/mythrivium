@@ -1,14 +1,13 @@
 "use client";
 
 
+import {memo} from "react";
 import PropTypes from "prop-types";
-import {useEffect, useState} from "react";
 import {animationLeftToRight, animationTopToBottom} from "@/lib/animationVariables";
 import {motion} from "framer-motion";
 import './SocialList.scss';
 
-export default function SocialList ({type = 'default'}) {
-    const [start, setStart] = useState(false);
+function SocialList ({type = 'default'}) {
     const icons = [
         <svg xmlns = "http://www.w3.org/2000/svg" width = "20" height = "20" viewBox = "0 0 20 20" fill = "none">
             <g clipPath = "url(#clip0_82_467)">
@@ -67,42 +66,39 @@ export default function SocialList ({type = 'default'}) {
         </svg>,
     ];
 
-    useEffect(() => {
-        const delay = setTimeout(() => {
-            setStart(true);
-        }, 600)
-
-        return () => clearTimeout(delay)
-    }, []);
-
     switch (type.toLowerCase()) {
 
-    case 'default':
+    case "default":
         return (
             <ul className = 'social-list'>
                 {icons.map((icon, index) => (
-                    <motion.li key = {index} custom = {index} initial = "hidden"
-                        animate = {start ? "visible" : "hidden"} variants = {animationTopToBottom}>
+                    <motion.li key = {index} custom = {index} initial = "hidden" animate = "visible"
+                        variants = {animationTopToBottom}>
                         {icon}
                     </motion.li>
                 ))}
             </ul>
         )
 
-    case 'rotated':
+    case "rotated":
         return (
             <ul className = 'description-list'>
                 {icons.map((icon, index) => (
-                    <motion.li key = {index} custom = {index} initial = "hidden"
-                        animate = {start ? "visible" : "hidden"} variants = {animationLeftToRight}>
+                    <motion.li key = {index} custom = {index} initial = "hidden" animate = "visible"
+                        variants = {animationLeftToRight}>
                         {icon}
                     </motion.li>
                 ))}
             </ul>
         )
+
+
+    default:
+        return null;
     }
 }
 
 SocialList.propTypes = {
     type: PropTypes.string
 }
+export default memo(SocialList);

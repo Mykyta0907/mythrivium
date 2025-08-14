@@ -1,5 +1,6 @@
 'use client';
 
+
 import PropTypes from 'prop-types';
 import {memo, useCallback, useEffect, useState} from 'react';
 import SplashScreen from '../SplashScreen/SplashScreen';

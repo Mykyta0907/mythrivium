@@ -1,15 +1,14 @@
 "use client"
 
-import {memo} from "react";
+import PropTypes from "prop-types";
+import {memo, useState} from "react";
 import Image from "next/image";
-import FirstPhoto from "@/public/images/home/c9a7ee26477b6c6afa695c001d961ef809a0a621.png";
-import SecondPhoto from "@/public/images/home/c4d2a139f0330a281c87eb9cfe115f36f0d00f97.png";
-import ThirdPhoto from "@/public/images/home/f66847689ba063b26c32c9c5592253e2925355f7.png";
 import './BannerContent.scss';
 
- function BannerContent () {
+function BannerContent ({dataHome}) {
 
-    console.log('BannerContent render');
+    const [items, setItems] = useState(dataHome);
+
 
     return (
         <>
@@ -20,27 +19,40 @@ import './BannerContent.scss';
                             NFT STUDIO ART
                             NFT STUDIO ART
                             NFT STUDIO ART
-                            NFT STUDIO ART
-                        </h1>
+                            NFT STUDIO ART </h1>
                     </div>
                 </div>
             </div>
             <div className = 'marquee-container gallery-arts'>
                 <div className = 'marquee-track'>
-                    <div className = 'marquee-content additional-track'>
-                        <Image className = "photo-art" alt = 'photo' src = {FirstPhoto}/>
-                        <Image className = "photo-art" alt = 'photo' src = {SecondPhoto}/>
-                        <Image className = "photo-art" alt = 'photo' src = {ThirdPhoto}/>
-                        <Image className = "photo-art" alt = 'photo' src = {FirstPhoto}/>
-                        <Image className = "photo-art" alt = 'photo' src = {SecondPhoto}/>
-                        <Image className = "photo-art" alt = 'photo' src = {ThirdPhoto}/>
-                    </div>
+                    <ul className = 'marquee-content additional-track'>
+                        {items.map((item) => {
+                            return (
+                                <li key = {item._id}>
+                                    <Image width = {500} height = {500} className = "photo-art" alt = 'photo'
+                                        src = {item.image}/>
+                                </li>
+                            )
+                        })}
+                        {items.map((item) => {
+                            return (
+                                <li key = {item._id}>
+                                    <Image width = {500} height = {500} className = "photo-art" alt = 'photo'
+                                        src = {item.image}/>
+                                </li>
+                            )
+                        })}
+                    </ul>
                 </div>
             </div>
         </>
     )
 }
 
+
+BannerContent.propTypes = {
+    dataHome: PropTypes.array.isRequired,
+}
 
 export default memo(BannerContent);
 
