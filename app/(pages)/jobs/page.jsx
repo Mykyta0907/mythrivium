@@ -1,5 +1,20 @@
 import JobsBase from "@/components/ui/jobs/ui/JobsBase/JobsBase";
 
+
+export const metadata = {
+    title: "Jobs",
+    description:
+        "Join Mythrivium and shape the future of NFTs. Explore open positions, grow with a passionate team, and build innovative digital experiences.",
+    openGraph: {
+        title: "Jobs – Work at Mythrivium",
+        description:
+            "We’re hiring! Join the Mythrivium team and help redefine the NFT space with creativity, technology, and community.",
+        siteName: "Mythrivium",
+        type: "website",
+    },
+};
+
+
 async function jobsData () {
     const response = await fetch("http://localhost:3000/api/jobs", {
         cache: "force-cache",
