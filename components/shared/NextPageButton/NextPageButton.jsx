@@ -8,7 +8,7 @@ import {usePathname, useRouter} from 'next/navigation';
 import {motion} from "framer-motion";
 import './NextPageButton.scss';
 
-function NextPageButton ({type, className, classNameSvg}) {
+function NextPageButton ({type = "default", text = "next", className, classNameSvg}) {
     const router = useRouter();
     const pathname = usePathname();
     const pages = ['/', '/services', '/nft', '/jobs', '/about', '/contacts'];
@@ -26,7 +26,7 @@ function NextPageButton ({type, className, classNameSvg}) {
         return (
             <motion.button onClick = {handleNext} initial = "hidden" animate = "visible" variants = {animationBtnNext}
                 className = 'btn-next animated-component'>
-                <p className = 'btn-next-txt'>next</p>
+                <p className = 'btn-next-txt'>{text}</p>
                 <svg xmlns = "http://www.w3.org/2000/svg" width = "24" height = "24" viewBox = "0 0 24 24"
                     fill = "none">
                     <path
@@ -40,7 +40,7 @@ function NextPageButton ({type, className, classNameSvg}) {
         return (
             <motion.button onClick = {handleNext} initial = "hidden" animate = "visible"
                 variants = {animationLeftToRightBtn} className = {className}>
-                <p className = 'services-btn-next-txt'>next</p>
+                <p className = 'services-btn-next-txt'>{text}</p>
                 <svg className = {classNameSvg} xmlns = "http://www.w3.org/2000/svg" width = "24" height = "24"
                     viewBox = "0 0 24 24" fill = "none">
                     <path
