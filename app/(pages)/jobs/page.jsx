@@ -16,7 +16,7 @@ export const metadata = {
 };
 
 async function jobsData () {
-    const response = await fetch("http://localhost:3000/api/jobs", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/jobs`, {
         cache: "no-store",
         next: {revalidate: 5000},
     });
