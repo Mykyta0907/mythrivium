@@ -1,5 +1,6 @@
 import JobsBase from "@/components/ui/jobs/ui/JobsBase/JobsBase";
 
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
     title: "Jobs",
@@ -14,10 +15,9 @@ export const metadata = {
     },
 };
 
-
 async function jobsData () {
     const response = await fetch("http://localhost:3000/api/jobs", {
-        cache: "force-cache",
+        cache: "no-store",
         next: {revalidate: 5000},
     });
     return await response.json();
