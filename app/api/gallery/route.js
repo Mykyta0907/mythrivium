@@ -2,7 +2,8 @@ import connectToDatabase from "@/helper/connectToDb";
 
 export async function GET () {
     try{
-        const {db} = await connectToDatabase();
+        const client = await connectToDatabase();
+        const db = client.db(process.env.MONGODB_DB);
         const dataGallery = await db.collection("gallery").find({}).toArray();
 
         if (!dataGallery || !dataGallery.length === 0) {
