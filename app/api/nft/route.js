@@ -1,9 +1,9 @@
 import connectToDatabase from "@/helper/connectToDb";
 
 export async function GET () {
-
     try{
-        const { db } = await connectToDatabase();
+        const client = await connectToDatabase();
+        const db = client.db(process.env.MONGODB_DB);
         const dataNft = await db.collection("nft").find({}).toArray();
 
         if (!dataNft || dataNft.length === 0) {

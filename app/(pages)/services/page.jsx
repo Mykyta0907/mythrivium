@@ -16,5 +16,4 @@ export const metadata = {
 
 export default function Services () {
     return <BaseServices/>
-
 }

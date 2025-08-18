@@ -2,7 +2,9 @@ import connectToDatabase from "@/helper/connectToDb";
 
 export async function GET () {
     try{
-        const {db} = await connectToDatabase();
+        const client = await connectToDatabase();
+        const db = client.db(process.env.MONGODB_DB);
+
         const dataJobs = await db.collection("jobs").find({}).toArray();
 
         if (!dataJobs || dataJobs.length === 0) {
