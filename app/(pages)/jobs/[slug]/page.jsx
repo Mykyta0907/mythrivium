@@ -1,6 +1,6 @@
 import BasePopUp from "@/components/ui/pop-up/ui/BasePopUp/BasePopUp";
 import {decodedSlug} from "@/lib/decodedSlug";
-
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata ({params: {slug}}) {
     const foundItem = await fetchJobId(slug);
@@ -15,9 +15,8 @@ export async function generateMetadata ({params: {slug}}) {
     };
 }
 
-
 export async function fetchJobId (slug) {
-    const res = await fetch(`http://localhost:3000/api/gallery/${slug}`);
+    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/gallery/${slug}`);
 
     if (!res.ok) {
         console.error('Failed to fetch gallery metadata');
@@ -26,7 +25,6 @@ export async function fetchJobId (slug) {
 
     return await res.json();
 }
-
 
 export default async function JobId ({params: {slug}}) {
     const decodSlug = decodedSlug(slug);
