@@ -1,5 +1,6 @@
 "use client";
 
+
 import {animationLeftToRight, animationTopToBottom} from "@/lib/animationVariables";
 import {motion} from "framer-motion";
 import {useCallback, useState} from "react";
