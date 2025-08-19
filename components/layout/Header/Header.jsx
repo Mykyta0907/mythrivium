@@ -145,6 +145,7 @@ Header.propTypes = {
     type: PropTypes.string,
     className: PropTypes.string,
     classNameSvg: PropTypes.string,
+    toggleModal: PropTypes.func
 }
 
 export default memo(Header);

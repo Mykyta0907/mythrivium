@@ -2,7 +2,7 @@
 
 
 import PropTypes from "prop-types";
-import {memo, useState} from "react";
+import {memo, useCallback, useState} from "react";
 import Header from "@/components/layout/Header/Header";
 import BannerHome from "@/components/ui/home/ui/BannerHome/BannerHome";
 import BaseFooter from "@/components/layout/Footer/BaseFooter/BaseFooter";
@@ -13,7 +13,7 @@ import ModalBar from "@/components/shared/ModalBar/ModalBar";
 
 function HomeBase ({dataHome}) {
     const [open, setOpen] = useState(false);
-    const toggleModal = () => setOpen(prev => !prev);
+    const toggleModal = useCallback(() => setOpen(prev => !prev), []);
 
     return (
         <>

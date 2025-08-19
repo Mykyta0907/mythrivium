@@ -2,7 +2,7 @@ export async function GET (request, {params}) {
     const {id} = params;
 
     try{
-        const res = await fetch("http://localhost:3000/api/gallery", {cache: "no-store"});
+        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/gallery`, {cache: "no-store"});
 
         if (!res.ok) {
             return new Response(

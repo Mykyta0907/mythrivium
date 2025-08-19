@@ -14,7 +14,6 @@ import './MobileCube.scss';
 
 function MobileCube () {
 
-
     return (
         <>
             <div className = "box-style">
