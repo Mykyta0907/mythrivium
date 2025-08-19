@@ -1,18 +1,22 @@
 "use client";
 
 
-import {memo, useState} from "react";
+import {memo, useCallback, useState} from "react";
 import Image from "next/image";
 import {motion} from "framer-motion";
 import {animationLeftToRight} from "@/lib/animationVariables";
 import './MobileNFT.scss';
 import PropTypes from "prop-types";
 import Header from "@/components/layout/Header/Header";
+import ModalBar from "@/components/shared/ModalBar/ModalBar";
 
 function MobileNFT ({arrayNft}) {
     const [itemsNft, setItemsNft] = useState(arrayNft);
     const twoDArt = itemsNft.find(item => item.name === "2D generative art");
     const animatedNft = itemsNft.find(item => item.name === "Animated NFT’s");
+    const [open, setOpen] = useState(false);
+    const toggleModal = useCallback(() => setOpen(prev => !prev), []);
+
     const threeDArt = itemsNft.find(item => item.name === "3D rotatable NFT");
     const nftGames = itemsNft.find(item => item.name === "NFT’s for games");
     const nftCollection = itemsNft.find(item => item.name === "NFT collections");
@@ -20,7 +24,7 @@ function MobileNFT ({arrayNft}) {
 
     return (
         <>
-            <Header type = 'mobile'/>
+            <Header toggleModal = {toggleModal} type = "mobile"/>
             <section className = 'nft-mobile'>
                 <div className = "box-style">
                     <motion.div className = 'twoD-box' initial = "hidden" variants = {animationLeftToRight}
@@ -73,6 +77,7 @@ function MobileNFT ({arrayNft}) {
                     </motion.div>
                 </div>
             </section>
+            {open && <ModalBar toggleModal = {toggleModal}/>}
         </>
     )
 }
