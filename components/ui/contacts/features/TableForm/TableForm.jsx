@@ -20,7 +20,6 @@ export default function TableForm () {
 
         setFormData(prevData => {
             const updated = {...prevData, [name]: type === 'checkbox' ? checked : value};
-            console.log(updated);
             return updated;
         });
     };
@@ -54,9 +53,8 @@ export default function TableForm () {
                     text: formData.message,
                 }),
             });
-            if (!response.ok) {
-                throw new Error(`Ошибка запроса: ${response.status}`);
-            }
+            if (!response.ok) throw new Error(`Ошибка запроса: ${response.status}`);
+
             setIsError(false);
             setFormData({
                 message: "",
