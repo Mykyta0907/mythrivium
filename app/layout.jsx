@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import SplashLayout from "@/components/layout/splash/SplashLayout";
 import "./globals.scss";
 
@@ -54,6 +55,7 @@ export default function RootLayout ({children}) {
             gtag('config', 'G-PHDR7GW24R');
           `}
         </Script>
+        <SpeedInsights/>
         </body>
         </html>
     )
