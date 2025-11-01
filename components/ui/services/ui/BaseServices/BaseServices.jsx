@@ -1,4 +1,4 @@
-import WrapperAdaptive from "@/components/layout/WrapperAdaptive/WrapperAdaptive";
+import WrapperAdaptive from "@/components/shared/wrapper-adaptive/WrapperAdaptive";
 import ServicesDesktop from "@/components/ui/services/ui/ServicesDesktop/ServicesDesktop";
 import ServicesMobile from "@/components/ui/services/ui/ServicesMobile/ServicesMobile";
 

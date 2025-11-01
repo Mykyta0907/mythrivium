@@ -1,4 +1,4 @@
-import AboutBase from "@/components/ui/about/ui/AboutBase/AboutBase";
+import AboutBase from "@/components/ui/about/ui/AboutBase";
 
 export const metadata = {
     title: "About Us",

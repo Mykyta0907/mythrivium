@@ -2,7 +2,7 @@
 
 import PropTypes from 'prop-types';
 import {motion} from "framer-motion";
-import {animationHr} from "@/lib/animationVariables";
+import {animationHr} from "@/styles/animationVariables";
 import './TableBody.scss';
 
 export default function TableBody ({firstList, secondList}) {

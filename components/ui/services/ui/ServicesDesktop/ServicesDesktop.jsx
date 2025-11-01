@@ -1,5 +1,5 @@
-import Header from "@/components/layout/Header/Header";
-import ServicesLists from "@/components/ui/services/widgets/ServicesLists/ServicesLists";
+import Header from "@/components/ui/header/Header";
+import ServicesLists from "@/components/ui/services/widgets/ServicesLists";
 import TableBody from "@/components/ui/services/common/TableBody/TableBody";
 import './ServicesDesktop.scss';
 

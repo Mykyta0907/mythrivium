@@ -1,4 +1,4 @@
-import BaseNFT from "@/components/ui/nft/ui/BaseNFT/BaseNFT";
+import BaseNFT from "@/components/ui/nft/ui/BaseNFT";
 export const dynamic = 'force-dynamic';
 
 async function nftData () {

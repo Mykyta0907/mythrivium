@@ -1,16 +1,16 @@
-import Header from "@/components/layout/Header/Header";
-import WrapperTable from "@/components/ui/contacts/common/WrapperTable/WrapperTable";
-import TableBody from "@/components/ui/contacts/ui/TableBody/TableBody";
-import BaseFooter from "@/components/layout/Footer/BaseFooter/BaseFooter";
+import Header from "@/components/ui/header/Header";
+import TableBody from "@/components/ui/contacts/features/TableBody/TableBody";
+import BaseFooter from "@/components/ui/footer/BaseFooter";
+import Wrapper from '@/components/shared/wrapper/Wrapper';
 
 
-export default function ContactsDesktop(){
+export default function ContactsDesktop () {
     return (
         <>
             <Header type = 'default'/>
-            <WrapperTable>
+            <Wrapper className = 'contacts'>
                 <TableBody/>
-            </WrapperTable>
+            </Wrapper>
             <BaseFooter/>
         </>
     )
