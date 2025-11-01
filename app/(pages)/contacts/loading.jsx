@@ -1,4 +1,4 @@
-import Streaming from "@/components/layout/Streaming/Streaming";
+import Streaming from "@/components/layout/streaming/Streaming";
 
 export default function LoadingContacts() {
     return <Streaming/>

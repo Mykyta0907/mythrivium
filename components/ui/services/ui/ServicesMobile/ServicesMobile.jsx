@@ -1,10 +1,10 @@
 "use client";
 
 
-import ServicesLists from "@/components/ui/services/widgets/ServicesLists/ServicesLists";
-import Header from "@/components/layout/Header/Header";
+import ServicesLists from "@/components/ui/services/widgets/ServicesLists";
+import Header from "@/components/ui/header/Header";
 import MobileBody from "@/components/ui/services/common/MobileBody/MobileBody";
-import ModalBar from "@/components/shared/ModalBar/ModalBar";
+import ModalBar from "@/components/ui/modal-bar/ModalBar";
 import {useCallback, useState} from "react";
 
 export default function ServicesMobile () {

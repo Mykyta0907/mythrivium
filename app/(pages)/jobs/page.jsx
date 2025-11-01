@@ -1,4 +1,4 @@
-import JobsBase from "@/components/ui/jobs/ui/JobsBase/JobsBase";
+import JobsBase from "@/components/ui/jobs/ui/JobsBase";
 
 export const dynamic = 'force-dynamic';
 

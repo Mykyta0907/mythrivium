@@ -4,11 +4,10 @@
 import PropTypes from 'prop-types';
 import {memo} from "react";
 import {motion} from 'framer-motion';
-import {animationLeftToRight} from "@/lib/animationVariables";
+import {animationLeftToRight} from "@/styles/animationVariables";
 import './BannerHome.scss';
 
 function BannerHome ({children}) {
-
     return (
         <motion.aside initial = "hidden" animate = "visible" variants = {animationLeftToRight}
             className = 'home-content'>

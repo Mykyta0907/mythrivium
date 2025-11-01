@@ -1,4 +1,4 @@
-import SplashLayout from "@/components/layout/Splash/SplashLayout/SplashLayout";
+import SplashLayout from "@/components/layout/splash/SplashLayout";
 import "./globals.scss";
 
 export const metadata = {

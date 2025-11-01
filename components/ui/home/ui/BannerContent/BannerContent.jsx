@@ -6,9 +6,7 @@ import Image from "next/image";
 import './BannerContent.scss';
 
 function BannerContent ({dataHome}) {
-
     const [items, setItems] = useState(dataHome);
-
 
     return (
         <>
