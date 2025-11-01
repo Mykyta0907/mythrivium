@@ -2,13 +2,13 @@ import WrapperFooter from '@/components/ui/footer/WrapperFooter';
 import SocialList from "@/components/shared/social-list/SocialList";
 import PropTypes from "prop-types";
 
-export default function BaseFooter ({children, type}) {
+export default function BaseFooter ({children, type = "default"}) {
 
-    switch (type) {
+    switch (type.toLowerCase()) {
 
     case "default":
         return (
-            <WrapperFooter type = "default">
+            <WrapperFooter>
                 <SocialList type = "default"/>
                 {children}
             </WrapperFooter>
