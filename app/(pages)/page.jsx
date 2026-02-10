@@ -1,5 +1,4 @@
-import HomeBase from "@/components/ui/home/ui/HomeBase/HomeBase";
-export const dynamic = 'force-dynamic';
+import HomeBase from "@/components/ui/home/HomeBase/HomeBase";
 
 async function homeData () {
     const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/home`, {
@@ -10,10 +9,9 @@ async function homeData () {
 }
 
 export default async function Home () {
-    const home = await homeData()
+    const home = await homeData();
 
     return <HomeBase dataHome = {home}/>
-
 }
 
 

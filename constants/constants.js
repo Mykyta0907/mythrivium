@@ -1,12 +1,4 @@
 import Image from "next/image";
-import firstPhoto from "@/public/images/gallery/monkey/monkey.png";
-import secondPhoto from "@/public/images/gallery/bulldogs/bulldogs 4.png";
-import first from "@/public/images/services/2 job.png";
-import second from "@/public/images/services/Job.png";
-import third from "@/public/images/services/Job2.png";
-import fourth from "@/public/images/services/509b98965b4b4b32bfef4a000f155d09ff26ed22.png";
-import fifth from "@/public/images/services/2ee7cb4c663a426003fccce35285df8a7aa9bb78.png";
-import sixth from "@/public/images/services/2eb1d1bb7a134b2233d4478e034da08e0f0cc6cc.png";
 
 const aboutUsTxt = 'We are a creative NFT studio specializing in crafting unique digital collections and art projects for blockchain platforms. Bringing together artists, developers, and marketers, we turn ideas into sought-after tokens that inspire and deliver value to their owners. Our expertise allows us to launch projects from concept to sale, providing full support at every stage of creation and promotion.'
 const ourTeamTxt = 'Our team consists of professionals with experience in digital art, game design, marketing, and blockchain technologies. We value creativity, attention to detail, and a drive for innovation, while our collaborative work helps us find unique solutions for every project. Together, we create collections that stand out among thousands of others and become part of NFT industry history.'
@@ -179,12 +171,12 @@ const items = [
     },
     {
         id: 3,
-        content: <Image width = {200} height = {200} src = {firstPhoto} alt = "art"/>,
+        content: <Image width = {200} height = {200} src = '' alt = "art"/>,
         className: 'border-about__item centralization-item-photo',
     },
     {
         id: 4,
-        content: <Image width = {200} height = {200} src = {secondPhoto} alt = "art"/>,
+        content: <Image width = {200} height = {200} src = '' alt = "art"/>,
         className: 'border-about__item photo-item centralization-item-photo',
     },
     {
@@ -215,68 +207,7 @@ const items = [
 const pages = ['/', '/services', '/nft', '/jobs', '/about', '/contacts'];
 const pagesPop = ['/Cyber Girls', '/Cyko', '/Kittens', '/Mentals', '/Doomsday', '/Bulldogs'];
 const nameItems = ['Cyber Girls', 'Cyko', 'Kittens', 'Mentals', 'Doomsday', 'Bulldogs'];
-const firstList = [
-    {
-        type: 'image',
-        src: first,
-        className: 'services-first-art',
-        imageClass: 'first-art-photo',
-    },
-    {
-        type: 'text',
-        title: '2D art & animation',
-        content: [
-            'Concept Design -',
-            'Illustrations -',
-            'UI -',
-            'Logo Design -',
-            'In-Game Art -',
-        ],
-    },
-    {
-        type: 'image',
-        src: second,
-        className: '',
-        imageClass: 'services-art',
-    },
-    {
-        type: 'image',
-        src: third,
-        className: '',
-        imageClass: 'services-art',
-    },
-];
-const secondList = [
-    {
-        type: 'image',
-        src: fourth,
-        className: '',
-        imageClass: 'services-art',
-    },
-    {
-        type: 'text',
-        title: '3D art & animation',
-        content: [
-            'High Poly Zbrush sculpting -',
-            'Modeling/PBR Texturing -',
-            '3D Rendering-VRay and -',
-            'Environment Design -',
-            'Motion Capture -',
-        ],
-    },
-    {
-        type: 'image',
-        src: fifth,
-        className: '',
-        imageClass: 'services-art',
-    },
-    {
-        type: 'image',
-        src: sixth,
-        className: 'services-last-art',
-        imageClass: 'last-art-photo',
-    },
-];
+
 const tableNavLinks = [
     {href: '/services', label: 'Services'},
     {href: '/nft', label: 'NFT'},
@@ -294,8 +225,6 @@ export {
     pages,
     pagesPop,
     nameItems,
-    firstList,
-    secondList,
     tableNavLinks,
     icons,
 }

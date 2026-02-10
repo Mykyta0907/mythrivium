@@ -4,17 +4,17 @@ import PropTypes from 'prop-types';
 import {memo} from "react";
 import './List.scss';
 
-function List ({children, className}) {
+function List ({children, className, ...rest}) {
     return (
-        <ul className = {className}>
+        <ul className = {className} {...rest}>
             {children}
         </ul>
     )
 }
 
-export default memo(List);
-
 List.propTypes = {
-    children: PropTypes.node.isRequired,
-    className: PropTypes.string.isRequired,
+  children: PropTypes.node.isRequired,
+  className: PropTypes.string.isRequired,
 }
+
+export default memo(List);

@@ -1,5 +1,6 @@
 @use '../../../styles/layout' as *;
 @use '../../../styles/animation' as animation;
+@use '../../../styles/abstracts' as *;
 
 .header {
     display: flex;
@@ -10,18 +11,21 @@
     padding: 1rem;
 
     .nav-bar {
-        display: flex;
-        gap: 3rem;
+        @include header-nav;
 
         @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
             gap: 1.5rem;
         }
 
         .nav-link {
-            font-size: 1.2rem;
+            font-size: $link-size;
 
             @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
                 font-size: 1.1rem;
+            }
+
+            &.active {
+                color: $active-link;
             }
         }
     }
@@ -39,18 +43,20 @@
     transform: rotate(90deg);
 
     .side-nav {
-        display: flex;
-        gap: 3rem;
+        @include header-nav;
 
         .side-link {
-            font-size: 1.2rem;
+            font-size: $link-size;
+
+            &.active {
+                color: $active-link
+            }
         }
     }
 }
 
 .header-link {
-    font-size: 2rem;
-    font-weight: 800;
+    @include header-link;
 
     @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
         font-size: 1.6rem;
@@ -188,7 +194,7 @@
     height: 100%;
 
     .modal-link {
-        font-size: 2rem;
+        @include header-link;
 
         @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
             font-size: 1.5rem;
@@ -217,7 +223,6 @@
         margin-bottom: 10%;
     }
 }
-
 
 .animated-component {
     @include animation.animated-component;

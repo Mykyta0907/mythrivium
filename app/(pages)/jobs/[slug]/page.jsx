@@ -1,33 +1,41 @@
 import BasePopUp from "@/components/ui/pop-up/ui/BasePopUp";
-import {decodedSlug} from "@/helper/decodedSlug";
+import { notFound } from "next/navigation";
 
-export async function generateMetadata ({params: {slug}}) {
-    const foundItem = await fetchJobId(slug);
 
-    if (!foundItem) {
-        console.error("Could not find a job id");
-    }
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
+  const foundItem = await fetchJobId(decodedSlug);
 
+  if (!foundItem){
     return {
-        title: foundItem.name || 'Not found',
-        description: foundItem.collectionDescription || 'Not found',
+      title: "Not found",
+      description: "Not found",
     };
+  }
+
+  return {
+    title: foundItem.name,
+    description: foundItem.collectionDescription,
+  };
 }
 
-export async function fetchJobId (slug) {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/gallery/${slug}`);
+async function fetchJobId(slug) {
+  const res = await fetch(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/gallery/${slug}`,
+      { cache: "no-store" },
+  );
 
-    if (!res.ok) {
-        return {title: 'Gallery not found'};
-    }
-
-    return await res.json();
+  console.log('slug',slug);
+  if (!res.ok) return null;
+  return res.json();
 }
 
-export default async function JobId ({params: {slug}}) {
-    const decodSlug = decodedSlug(slug);
-    const foundItem = await fetchJobId(decodSlug);
-    console.log(foundItem);
+export default async function JobId({ params }) {
+  const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
+  const popUp = await fetchJobId(decodedSlug);
+  if (popUp) return notFound();
 
-    return <BasePopUp foundItem = {foundItem}/>
+  return <BasePopUp foundItem = {popUp}/>;
 }

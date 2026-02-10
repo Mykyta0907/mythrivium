@@ -2,11 +2,16 @@ import WrapperAdaptive from "@/components/shared/wrapper-adaptive/WrapperAdaptiv
 import ServicesDesktop from "@/components/ui/services/ui/ServicesDesktop/ServicesDesktop";
 import ServicesMobile from "@/components/ui/services/ui/ServicesMobile/ServicesMobile";
 
-export default function BaseServices () {
 
-    return (
-        <WrapperAdaptive size = {800} mobileVersion = {<ServicesMobile/>}
-            desktopVersion = {<ServicesDesktop/>}/>
-    )
+export default function BaseServices({ servicesData }) {
+  const firstSlicedData = servicesData.slice(0, 4);
+  const secondSlicedData = servicesData.slice(4, 8);
+
+  return (
+      <WrapperAdaptive size = {800}
+          mobileVersion = {<ServicesMobile firstSlicedData = {firstSlicedData} secondSlicedData = {secondSlicedData}/>}
+          desktopVersion = {<ServicesDesktop firstSlicedData = {firstSlicedData}
+              secondSlicedData = {secondSlicedData}/>}/>
+  );
 }
 

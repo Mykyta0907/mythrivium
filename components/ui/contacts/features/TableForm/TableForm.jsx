@@ -1,107 +1,87 @@
 "use client";
 
+import { animationLeftToRight, animationTopToBottom } from "@/styles/animationVariables";
+import { motion } from "framer-motion";
+import Container from "@/components/shared/container/Container";
+import Button from "@/components/shared/button/Button";
+import clsx from "clsx";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { formSchema } from "@/schemas/schemas";
+import "./TableForm.scss";
 
-import {animationLeftToRight, animationTopToBottom} from "@/styles/animationVariables";
-import {motion} from "framer-motion";
-import {useCallback, useState} from "react";
-import './TableForm.scss';
 
-export default function TableForm () {
-    const [formData, setFormData] = useState({
-        message: "",
-        email: "",
-        checkBox: false,
-    });
-    const [error, setError] = useState("");
-    const [isError, setIsError] = useState(false);
+export default function TableForm() {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting, isSubmitSuccessful },
+  } = useForm({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      message: "",
+      checkBox: false,
+    },
+  });
 
-    const handleChange = (e) => {
-        const {name, value, type, checked} = e.target;
+  const onSubmit = async (data) => {
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/contacts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: data.email,
+          text: data.message,
+        }),
+      });
 
-        setFormData(prevData => {
-            const updated = {...prevData, [name]: type === 'checkbox' ? checked : value};
-            return updated;
-        });
-    };
-    const validateForm = useCallback(() => {
-        const newErrors = {};
-        const {message, email, checkBox} = formData;
+      if (!response.ok){
+        throw new Error(`Ошибка запроса: ${response.status}`);
+      }
 
-        if (!message) newErrors.message = "Message should be at least 5 characters";
-        if (!email || !/\S+@\S+\.\S+/.test(email)) newErrors.email = "Valid email is required";
-        if (!checkBox) newErrors.checkBox = "Select chekBox";
+      reset();
+    }
+    catch (err) {
+      throw new Error(`Ошибка запроса: ${err}`);
+    }
+  };
 
-        setError(newErrors);
-
-        return Object.keys(newErrors).length === 0;
-    }, [formData]);
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        if (!validateForm()) {
-            setIsError(true);
-            return;
-        }
-        try{
-            const response = await fetch("http://localhost:3000/api/contacts", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    to: formData.email,
-                    text: formData.message,
-                }),
-            });
-            if (!response.ok) throw new Error(`Ошибка запроса: ${response.status}`);
-
-            setIsError(false);
-            setFormData({
-                message: "",
-                email: "",
-                checkBox: false,
-            });
-
-        } catch (err){
-            console.error(err);
-        }
-    };
-
-    return (
-        <form className = 'form-item' onSubmit = {handleSubmit}>
-            <div className = 'form-input-container'>
-                <input className = 'form-control' placeholder = 'Email ' type = "email" name = "email"
-                    value = {formData.email} onChange = {handleChange}/>
-                {error.email && (
-                    <motion.p variants = {animationTopToBottom} key = {error.email}
-                        className = {`${isError ? 'alert-danger' : 'alert-success'}`}>
-                        {error.email}
-                    </motion.p>
-                )}
-                <motion.textarea variants = {animationTopToBottom} className = 'form-control' placeholder = 'Message'
-                    name = "message" value = {formData.message} onChange = {handleChange}/>
-                {error.message && (
-                    <motion.p key = {error.message} className = {`${isError ? 'alert-danger' : 'alert-success'}`}>
-                        {error.message}
-                    </motion.p>
-                )}
-            </div>
-            <div className = 'checkbox'>
-                <div className = 'checkbox-wrapper'>
-                    <input type = "checkbox" name = "checkBox" checked = {formData.checkBox} onChange = {handleChange}/>
-                    {error.checkBox && (
-                        <motion.p variants = {animationLeftToRight} key = {error.checkBox}
-                            className = {`${isError ? 'alert-danger' : 'alert-success'}`}>
-                            {error.checkBox}
-                        </motion.p>
-                    )}
-                    <p className = 'checkbox-txt'>I’m not a robot</p>
-                </div>
-                <button className = 'btn-send'>
-                    send
-                </button>
-            </div>
-        </form>
-    )
+  return (
+      <form className = 'form-item' onSubmit = {handleSubmit(onSubmit)}>
+        <Container className = 'form-input-container'>
+          <input className = 'form-control' placeholder = 'Email' type = 'email'
+              {...register("email")}
+          />
+          {errors.email && (
+              <motion.p variants = {animationTopToBottom} className = {clsx("alert-danger")}>
+                {errors.email.message}
+              </motion.p>
+          )}
+          <motion.textarea variants = {animationTopToBottom} className = 'form-control' placeholder = 'Message'
+              {...register("message")}
+          />
+          {errors.message && (
+              <motion.p className = {clsx("alert-danger")}>
+                {errors.message.message}
+              </motion.p>
+          )}
+        </Container>
+        <Container className = 'checkbox'>
+          <Container className = 'checkbox-wrapper'>
+            <input type = 'checkbox' {...register("checkBox")} />
+            {errors.checkBox && (
+                <motion.p variants = {animationLeftToRight} className = {clsx("alert-danger")}>
+                  {errors.checkBox.message}
+                </motion.p>
+            )}
+            <p className = 'checkbox-txt'>I’m not a robot</p>
+          </Container>
+          <Button className = 'btn-send' disabled = {isSubmitting}>
+            send
+          </Button>
+        </Container>
+      </form>
+  );
 }
-

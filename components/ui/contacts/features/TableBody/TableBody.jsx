@@ -7,28 +7,29 @@ import MiddlePhoto from '@/public/images/contacts/0dc1c7d58b5691722b375d8826961a
 import LastPhoto from '@/public/images/contacts/eb6c258d170172511e4040d4526bee28f6a0f0fd.png';
 import {animationLeftToRight} from "@/styles/animationVariables";
 import TableForm from "@/components/ui/contacts/features/TableForm/TableForm";
+import Container from "@/components/shared/container/Container";
 import './TableBody.scss';
 
 export default function TableBody () {
     return (
         <motion.div initial = "hidden" animate = "visible" variants = {animationLeftToRight}
             className = 'form'>
-            <div className = 'form-first-item form_layout'>
+            <Container className = 'form-first-item form_layout'>
                 <Image className = 'photo-form form-first-photo' alt = 'photo-form' src = {FirstPhoto}/>
-            </div>
-            <div className = 'form-container'>
-                <div className = 'form-header'>
+            </Container>
+            <Container className = 'form-container'>
+                <Container className = 'form-header'>
                     <h1 className = 'form-txt'>Write to us</h1>
                     <p className = 'form-txt'>We are a studio that develops and creates digital art.</p>
-                </div>
+                </Container>
                 <TableForm/>
-            </div>
-            <div className = 'form-middle-item form_layout'>
+            </Container>
+            <Container className = 'form-middle-item form_layout'>
                 <Image className = 'photo-form form-middle-photo' alt = 'photo-form' src = {MiddlePhoto}/>
-            </div>
-            <div className = 'form-last-item form_layout'>
+            </Container>
+            <Container className = 'form-last-item form_layout'>
                 <Image className = 'photo-form form-last-photo' alt = 'photo-form' src = {LastPhoto}/>
-            </div>
+            </Container>
         </motion.div>
     )
 }

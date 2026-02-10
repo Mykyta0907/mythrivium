@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { resolve } from "dns";
 
 export async function POST (req) {
     try{
@@ -14,9 +15,7 @@ export async function POST (req) {
 
         try{
             await transporter.verify();
-            console.log("SMTP connection successful");
         } catch (verifyError){
-            console.error("SMTP verification failed:", verifyError.message);
             return Response.json(
                 {message: "SMTP connection failed", error: verifyError.message},
                 {status: 500}
@@ -30,7 +29,6 @@ export async function POST (req) {
             text,
         }, (err, info) => {
             if (err) {
-                console.error("Email sending error:", err.message);
                 resolve(
                     Response.json(
                         {message: "Email sending failed", error: err.message},

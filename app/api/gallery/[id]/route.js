@@ -1,36 +1,33 @@
-export async function GET (request, {params}) {
-    const {id} = params;
+import connectToDatabase from "@/helper/connectToDb";
 
-    try{
-        const res = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/gallery`, {cache: "no-store"});
 
-        if (!res.ok) {
-            return new Response(
-                JSON.stringify({error: "Failed to fetch galleries"}),
-                {status: res.status, headers: {"Content-Type": "application/json"}}
-            );
-        }
+export async function GET(request, { params }) {
+  const { slug } = await params;
 
-        const galleries = await res.json();
+  try {
+    const client = await connectToDatabase();
+    const db = client.db(process.env.MONGODB_DB);
 
-        const foundGallery = galleries.find(g => g.name === id);
+    const gallery = await db.collection("gallery").findOne({
+      slug: slug,
+    });
 
-        if (!foundGallery) {
-            return new Response(
-                JSON.stringify({error: "Gallery not found"}),
-                {status: 404, headers: {"Content-Type": "application/json"}}
-            );
-        }
-
-        return new Response(
-            JSON.stringify(foundGallery),
-            {status: 200, headers: {"Content-Type": "application/json"}}
-        );
-
-    } catch (error){
-        return new Response(
-            JSON.stringify({error: "Failed to fetch galleries"}),
-            {status: 500, headers: {"Content-Type": "application/json"}}
-        )
+    if (!gallery){
+      return new Response(
+          JSON.stringify({ error: "Gallery not found" }),
+          { status: 404, headers: { "Content-Type": "application/json" } },
+      );
     }
+
+    return new Response(
+        JSON.stringify(gallery),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+    );
+  }
+  catch (error) {
+    return new Response(
+        JSON.stringify({ error: "Internal Server Error" }),
+        { status: 500, headers: { "Content-Type": "application/json" } },
+    );
+  }
 }

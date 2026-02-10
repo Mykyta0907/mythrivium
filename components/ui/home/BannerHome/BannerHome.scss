@@ -1,0 +1,107 @@
+@use '../../../../styles/layout' as *;
+@use '../../../../styles/abstracts' as *;
+@use '../../../../styles/animation' as animation;
+
+
+.home-content {
+    width: 100%;
+    max-height: 500px;
+    margin-top: 2rem;
+
+    @media screen and ($mobile-layout <= width <= $notebook-layout) {
+        max-height: 420px;
+    }
+
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .marquee-track {
+        display: flex;
+        white-space: nowrap;
+    }
+
+    .marquee-content {
+        @include animation.marquee-content;
+    }
+
+    .marquee-nft-txt {
+        margin-top: 40px;
+
+        .marquee-txt {
+            letter-spacing: 20px;
+            font-size: 3rem;
+            text-align: center;
+
+            @media screen and ($mobile-layout <= width <= $notebook-layout) {
+                font-size: 2rem;
+            }
+        }
+    }
+
+    .additional-track {
+        gap: 3rem;
+    }
+
+    .gallery-arts {
+        margin-top: 70px;
+        justify-content: center;
+
+        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+            margin-top: 50px;
+        }
+        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+            margin-top: 40px;
+        }
+
+        .photo-art {
+            width: 720px;
+            height: 320px;
+
+            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                width: 520px;
+            }
+            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                width: 420px;
+                height: 220px;
+            }
+        }
+    }
+
+    .header-box-line {
+        gap: 3rem;
+
+        @media screen and ($mobile-layout <= width <= $notebook-layout) {
+            gap: 4rem;
+        }
+
+        .line-1 {
+            width: 500px;
+        }
+    }
+
+    .line {
+        height: 1px;
+        color: $main-txt;
+    }
+
+    .box-line {
+        display: flex;
+        align-items: center;
+    }
+
+    .footer-box-line {
+        margin-top: 50px;
+        gap: 4rem;
+
+        @media screen and ($mobile-layout <= width <= $notebook-layout) {
+            margin-top: 40px;
+            gap: 2rem;
+        }
+
+        .line-2 {
+            width: 960px;
+        }
+    }
+}

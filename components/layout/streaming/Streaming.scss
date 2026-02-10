@@ -1,15 +1,13 @@
 @use '../../../styles/animation'as animation;
 
-.streaming-screen{
+.streaming-screen {
     width: 100%;
     height: 100%;
 
 
-
-    .streaming-hr{
+    .streaming-hr {
         @include animation.streaming-hr;
     }
-
 }
 
 
