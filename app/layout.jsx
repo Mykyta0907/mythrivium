@@ -24,7 +24,7 @@ export const metadata = {
         type: "website",
         images: [
             {
-                url: "/logo/logo.png", // або будь-яке твоє прев’ю
+                url: "/logo/logo.png",
                 width: 1200,
                 height: 630,
                 alt: "Mythrivium NFT Studio",
