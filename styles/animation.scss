@@ -5,7 +5,7 @@
 
 
 @mixin animated-component {
-    transition: transform 0.6s ease;
+    transition: transform 0.4s ease;
 
     &:hover {
         transform: scale(1.1);

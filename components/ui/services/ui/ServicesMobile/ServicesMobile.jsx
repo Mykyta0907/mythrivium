@@ -1,24 +1,29 @@
 "use client";
 
 
-import ServicesLists from "@/components/ui/services/widgets/ServicesLists";
+import FirstServiceList from "@/components/ui/services/widgets/FirstServiceList";
+import SecondServiceList from "@/components/ui/services/widgets/SecondServiceList";
 import Header from "@/components/ui/header/Header";
 import MobileBody from "@/components/ui/services/common/MobileBody/MobileBody";
 import ModalBar from "@/components/ui/modal-bar/ModalBar";
-import {useCallback, useState} from "react";
+import { useToggle } from "@/hooks/useToggle";
 
-export default function ServicesMobile () {
-    const [open, setOpen] = useState(false);
-    const toggleModal = useCallback(() => setOpen(prev => !prev), []);
 
-    return (
-        <>
-            <Header toggleModal = {toggleModal} type = 'mobile' className = 'services-btn-next animated-component'/>
-            <section className = 'services'>
-                <MobileBody firstList = {<ServicesLists nameList = 'first'/>}
-                    secondList = {<ServicesLists nameList = 'second'/>}/>
-            </section>
-            {open && <ModalBar toggleModal = {toggleModal}/>}
-        </>
-    )
+export default function ServicesMobile({
+  firstSlicedData,
+  secondSlicedData,
+})
+{
+  const { toggleModal, state } = useToggle();
+
+  return (
+      <>
+        <Header toggleModal = {toggleModal} type = 'mobile' className = 'services-btn-next animated-component'/>
+        <section className = 'services'>
+          <MobileBody firstList = {<FirstServiceList data = {firstSlicedData}/>}
+              secondList = {<SecondServiceList data = {secondSlicedData}/>}/>
+        </section>
+        {state && <ModalBar toggleModal = {toggleModal}/>}
+      </>
+  );
 }

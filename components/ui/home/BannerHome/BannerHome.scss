@@ -1,0 +1,148 @@
+@use '../../../../styles/layout' as *;
+@use '../../../../styles/abstracts' as *;
+@use '../../../../styles/animation' as animation;
+
+.home-content {
+    width: 100%;
+    max-height: 420px;
+    margin-top: 2rem;
+
+
+    .marquee-container {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .marquee-track {
+        display: flex;
+        white-space: nowrap;
+    }
+
+    .marquee-content {
+        @include animation.marquee-content;
+    }
+
+    .marquee-nft-txt {
+        margin-top: 30px;
+
+        .marquee-txt {
+            font-size: 2rem;
+            letter-spacing: 12px;
+            text-align: center;
+        }
+    }
+
+    .additional-track {
+        gap: 2rem;
+    }
+
+
+    .gallery-arts {
+        margin-top: 40px;
+        justify-content: center;
+
+        .photo-art {
+            width: 420px;
+            height: 220px;
+        }
+    }
+
+
+    .box-line {
+        display: flex;
+        align-items: center;
+    }
+
+    .header-box-line {
+        gap: 3rem;
+
+        .line-1 {
+            width: 320px;
+        }
+    }
+
+    .footer-box-line {
+        margin-top: 40px;
+        gap: 2rem;
+
+        .line-2 {
+            width: 100%;
+            max-width: 420px;
+        }
+    }
+
+    .line {
+        height: 1px;
+        color: $main-txt;
+    }
+
+
+    @media (min-width: $notebook-layout-breakpoint) {
+        max-height: 420px;
+
+        .marquee-nft-txt {
+            .marquee-txt {
+                font-size: 2.5rem;
+                letter-spacing: 16px;
+            }
+        }
+
+        .gallery-arts {
+            margin-top: 50px;
+
+            .photo-art {
+                width: 520px;
+                height: 260px;
+            }
+        }
+
+        .header-box-line {
+            gap: 4rem;
+
+            .line-1 {
+                width: 500px;
+            }
+        }
+
+        .footer-box-line {
+            margin-top: 40px;
+            gap: 3rem;
+
+            .line-2 {
+                max-width: 720px;
+            }
+        }
+    }
+
+
+    @media (min-width: $notebook-layout) {
+        max-height: 500px;
+
+        .marquee-nft-txt {
+            margin-top: 40px;
+
+            .marquee-txt {
+                font-size: 3rem;
+                letter-spacing: 20px;
+            }
+        }
+
+        .gallery-arts {
+            margin-top: 70px;
+
+            .photo-art {
+                width: 720px;
+                height: 320px;
+            }
+        }
+
+        .footer-box-line {
+            margin-top: 50px;
+            gap: 4rem;
+
+            .line-2 {
+                max-width: 960px;
+            }
+        }
+    }
+}

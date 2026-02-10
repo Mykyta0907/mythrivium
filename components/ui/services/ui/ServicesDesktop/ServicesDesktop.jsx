@@ -1,15 +1,20 @@
 import Header from "@/components/ui/header/Header";
-import ServicesLists from "@/components/ui/services/widgets/ServicesLists";
+import FirstServiceList from "@/components/ui/services/widgets/FirstServiceList";
+import SecondServiceList from "@/components/ui/services/widgets/SecondServiceList";
 import TableBody from "@/components/ui/services/common/TableBody/TableBody";
-import './ServicesDesktop.scss';
+import "./ServicesDesktop.scss";
 
 
-export default function ServicesDesktop () {
-    return (
-        <section className = 'services'>
-            <TableBody firstList = {<ServicesLists nameList = 'first'/>}
-                secondList = {<ServicesLists nameList = 'second'/>}/>
-            <Header type = 'rotable' className = 'services-btn-next animated-component'/>
-        </section>
-    )
+export default function ServicesDesktop({
+  firstSlicedData,
+  secondSlicedData,
+})
+{
+  return (
+      <section className = 'services'>
+        <TableBody firstList = {<FirstServiceList data = {firstSlicedData}/>}
+            secondList = {<SecondServiceList data = {secondSlicedData}/>}/>
+        <Header type = 'rotable' className = 'services-btn-next animated-component'/>
+      </section>
+  );
 }

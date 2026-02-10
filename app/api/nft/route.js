@@ -16,7 +16,6 @@ export async function GET () {
         return new Response(JSON.stringify(dataNft));
 
     }catch (error){
-        console.error("Database error:", error);
 
         return new Response(
             JSON.stringify({error: "Internal Server Error"}),
