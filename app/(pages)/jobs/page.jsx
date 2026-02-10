@@ -1,4 +1,5 @@
 import JobsBase from "@/components/ui/jobs/ui/JobsBase";
+import { notFound } from "next/navigation";
 
 export const metadata = {
   title: "Jobs | Mythrivium",
@@ -54,5 +55,7 @@ async function jobsData() {
 
 export default async function Jobs() {
   const jobs = await jobsData();
+  if (!jobs) return notFound();
+
   return <JobsBase jobsData = {jobs}/>;
 }

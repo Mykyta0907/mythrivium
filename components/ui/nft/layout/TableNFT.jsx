@@ -1,7 +1,7 @@
 "use client";
 
 
-import { memo, useState } from "react";
+import { memo } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { fadeUpCube } from "@/styles/animationVariables";
@@ -9,16 +9,16 @@ import Wrapper from "@/components/shared/wrapper/Wrapper";
 import PropTypes from "prop-types";
 import Container from "@/components/shared/container/Container";
 import Header from "@/components/ui/header/Header";
-
+import { getFindName } from "@/helper/getFindName";
+import Skeleton from "@/components/shared/skeleton/Skeleton";
 
 function TableNFT({ arrayNft }) {
-
-  const twoDArt = arrayNft.find(item => item.name === "2D generative art"); /// sane as mobile nft
-  const animatedNft = arrayNft.find(item => item.name === "Animated NFT’s");
-  const threeDArt = arrayNft.find(item => item.name === "3D rotatable NFT");
-  const nftGames = arrayNft.find(item => item.name === "NFT’s for games");
-  const nftCollection = arrayNft.find(item => item.name === "NFT collections");
-  const threeDGenerative = arrayNft.find(item => item.name === "3D generative art");
+  const twoDArt = getFindName(arrayNft, "2D generative art");
+  const animatedNft = getFindName(arrayNft, "Animated NFT’s");
+  const threeDArt = getFindName(arrayNft, "3D rotatable NFT");
+  const nftGames = getFindName(arrayNft, "NFT’s for games");
+  const nftCollection = getFindName(arrayNft, "NFT collections");
+  const threeDGenerative = getFindName(arrayNft, "3D generative art");
 
   return (
       <Wrapper className = 'nft'>
@@ -36,6 +36,7 @@ function TableNFT({ arrayNft }) {
                   alt = 'art-nft'/>
               <strong>{animatedNft.name}</strong>
             </motion.div>
+
             <Container className = 'third-cube'>
               <motion.div className = 'nft-rotatable-photo' variants = {fadeUpCube} initial = 'hidden'
                   animate = 'visible' custom = {2}>

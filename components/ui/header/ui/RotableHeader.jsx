@@ -5,7 +5,7 @@ import NextPageButton from "@/components/shared/next-page-button/NextPageButton"
 import { motion } from "framer-motion";
 import clsx from "clsx";
 import Link from "next/link";
-import "./Header.scss";
+import "../Header.scss";
 
 
 export default function RotableHeader({ isActive, classNameSvg, className }) {

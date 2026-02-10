@@ -25,9 +25,8 @@ async function fetchJobId(slug) {
       `${process.env.NEXT_PUBLIC_BASE_URL}/api/gallery/${slug}`,
       { cache: "no-store" },
   );
-
-  console.log('slug',slug);
   if (!res.ok) return null;
+
   return res.json();
 }
 
@@ -35,7 +34,7 @@ export default async function JobId({ params }) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
   const popUp = await fetchJobId(decodedSlug);
-  if (popUp) return notFound();
+  if (!popUp) return notFound();
 
   return <BasePopUp foundItem = {popUp}/>;
 }

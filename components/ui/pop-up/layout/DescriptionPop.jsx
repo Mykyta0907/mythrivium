@@ -8,6 +8,7 @@ import PropTypes from "prop-types";
 import { memo } from "react";
 import Container from "@/components/shared/container/Container";
 import Button from "@/components/shared/button/Button";
+import clsx from "clsx";
 import "./Description.scss";
 
 
@@ -48,15 +49,15 @@ function DescriptionTable({
         <p className = {classBody}>{body}</p>
         <SocialList type = 'rotated'/>
         <Container className = {classFooter}>
-          <Container className = {version === "desktop" ? classBox : `${classBox} ${classBoxLeft}`}>
-            <Button onClick = {handlePrev}
-                className = {version === "desktop" ? classBtn : `${classBtn} ${classBtnLeft}`}>prev
+          <Container className = {clsx(classBox, version !== "desktop" && classBoxLeft)}>
+            <Button onClick = {handlePrev} className = {clsx(classBtn, version !== "desktop" && classBtnLeft)}>
+              prev
             </Button>
-            <strong className = {version === "desktop" ? null : classPrevTxt}>{getPrevPage(getPath)}</strong>
+            <strong className = {clsx(version !== "desktop" && classPrevTxt)}>{getPrevPage(getPath)}</strong>
           </Container>
           <Container className = {version === "desktop" ? classBox : `${classBox} ${classBoxRight}`}>
             <Button onClick = {handleNext} className = 'btn-style'>next</Button>
-            <strong className = {version === "desktop" ? null : classNextTxt}>{getNextPage(getPath)}</strong>
+            <strong className ={clsx(version !== "desktop" && classNextTxt)}>{getNextPage(getPath)}</strong>
           </Container>
         </Container>
       </article>

@@ -3,11 +3,9 @@ import connectToDatabase from "@/helper/connectToDb";
 
 export async function GET(request, { params }) {
   const { slug } = await params;
-
   try {
     const client = await connectToDatabase();
     const db = client.db(process.env.MONGODB_DB);
-
     const gallery = await db.collection("gallery").findOne({
       slug: slug,
     });

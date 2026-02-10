@@ -4,28 +4,40 @@
 
 .header {
     display: flex;
-    align-content: center;
-    justify-items: center;
     align-items: center;
     justify-content: space-between;
     padding: 1rem;
 
     .nav-bar {
         @include header-nav;
-
-        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
-            gap: 1.5rem;
-        }
+        gap: 1rem;
 
         .nav-link {
-            font-size: $link-size;
-
-            @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
-                font-size: 1.1rem;
-            }
+            font-size: 1rem;
 
             &.active {
                 color: $active-link;
+            }
+        }
+    }
+
+
+    @media (min-width: $mobile-layout-breakpoint) {
+        .nav-bar {
+            gap: 1.5rem;
+
+            .nav-link {
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    @media (min-width: $notebook-layout) {
+        .nav-bar {
+            gap: 2rem;
+
+            .nav-link {
+                font-size: $link-size;
             }
         }
     }
@@ -34,22 +46,45 @@
 .side-header {
     display: flex;
     align-items: center;
-    width: 100px;
-    height: 50px;
     position: absolute;
     top: 5rem;
     right: 0;
-    bottom: 0;
+
+    width: auto;
+    min-width: 100px;
+    height: 50px;
+
     transform: rotate(90deg);
+    transform-origin: right top;
 
     .side-nav {
         @include header-nav;
 
         .side-link {
-            font-size: $link-size;
+            font-size: 1rem;
 
             &.active {
-                color: $active-link
+                color: $active-link;
+            }
+        }
+    }
+
+
+    @media (min-width: $mobile-layout-breakpoint) {
+        .side-nav {
+            .side-link {
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+
+    @media (min-width: $notebook-layout) {
+        min-width: 120px;
+
+        .side-nav {
+            .side-link {
+                font-size: $link-size;
             }
         }
     }
@@ -57,12 +92,10 @@
 
 .header-link {
     @include header-link;
+    font-size: 1.4rem;
 
-    @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
+    @media (min-width: $mobile-layout-breakpoint) {
         font-size: 1.6rem;
-    }
-    @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
-        font-size: 1.4rem;
     }
 }
 
@@ -73,110 +106,124 @@
 
     .swip-container {
         display: flex;
-        gap: 1.5rem;
         align-items: center;
-
-        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-            gap: 1rem;
-        }
-
+        gap: 1rem;
 
         .nav-bar-item {
             display: flex;
             align-items: center;
-            width: 70px;
             gap: 0.5rem;
+
+            width: 48px; // mobile base
             background: none;
             border: none;
             outline: none;
 
-            @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
-                width: 48px;
-            }
-
             .side-bar-svg {
-                width: 26px;
-                height: 26px;
-
-                @media screen and ($mobile-second-layout-breakpoint <= width <= $mobile-layout-breakpoint) {
-                    width: 22px;
-                    height: 22px;
-                }
-                @media screen and ($mobile-layout <= width <= $mobile-second-layout-breakpoint) {
-                    width: 24px;
-                    height: 24px;
-                }
+                width: 22px;
+                height: 22px;
             }
 
             .item-txt {
-                font-size: 1rem;
+                font-size: 0.7rem;
                 font-style: italic;
-
-                @media screen and ($mobile-second-layout-breakpoint <= width <= $mobile-layout-breakpoint) {
-                    font-size: 0.7rem;
-                }
-                @media screen and ($mobile-layout <= width <= $mobile-second-layout-breakpoint) {
-                    font-size: 0.7rem;
-                }
             }
         }
     }
 
     .side-bar-btn {
-        width: 70px;
+        width: 48px;
         height: 30px;
         background: none;
         border: none;
         outline: none;
 
-        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
-            width: 48px;
+        .side-bar-btn-svg {
+            width: 22px;
+            height: 22px;
+        }
+    }
+
+    @media (min-width: $mobile-second-layout-breakpoint) {
+        .swip-container {
+            gap: 1.2rem;
+
+            .nav-bar-item {
+                width: 60px;
+
+                .side-bar-svg {
+                    width: 24px;
+                    height: 24px;
+                }
+
+                .item-txt {
+                    font-size: 0.8rem;
+                }
+            }
         }
 
-        .side-bar-btn-svg {
-            width: 26px;
-            height: 26px;
+        .side-bar-btn {
+            width: 60px;
 
-            @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
-                width: 22px;
-                height: 22px;
+            .side-bar-btn-svg {
+                width: 24px;
+                height: 24px;
             }
         }
     }
 }
 
 .services-btn-next {
-    display: flex;
-    gap: 0.6rem;
     position: absolute;
-    right: 2rem;
+    right: 1rem;
     bottom: 1rem;
+
+    display: flex;
     flex-direction: column;
     justify-content: center;
+    gap: 0.6rem;
+
+    height: 50px;
     background: none;
     border: none;
-    height: 50px;
 
     .services-btn-next-txt {
         font-size: 0.9rem;
         font-style: italic;
         transform: rotate(90deg);
+        transform-origin: center;
+    }
+
+    @media (min-width: $mobile-layout-breakpoint) {
+        right: 1.5rem;
+
+        .services-btn-next-txt {
+            font-size: 1rem;
+        }
+    }
+
+    @media (min-width: $notebook-layout) {
+        right: 2rem;
+
+        .services-btn-next-txt {
+            font-size: 1.1rem;
+        }
     }
 }
 
 .NFT-btn-next {
-    display: flex;
-    gap: 0.5rem;
     position: absolute;
     right: 0.6rem;
     bottom: 1rem;
-    flex-direction: row;
+
+    display: flex;
     align-items: center;
-    align-content: center;
     justify-content: center;
+    gap: 0.5rem;
+
+    height: 50px;
     background: none;
     border: none;
-    height: 50px;
 
     .services-btn-next-txt {
         font-size: 0.9rem;
@@ -185,8 +232,24 @@
 
     .svg-next-nft {
         transform: rotate(-90deg);
+        transform-origin: center;
     }
 
+    @media (min-width: $mobile-layout-breakpoint) {
+        right: 1rem;
+
+        .services-btn-next-txt {
+            font-size: 1rem;
+        }
+    }
+
+    @media (min-width: $notebook-layout) {
+        right: 1.5rem;
+
+        .services-btn-next-txt {
+            font-size: 1.1rem;
+        }
+    }
 }
 
 .header-modal {
@@ -195,9 +258,14 @@
 
     .modal-link {
         @include header-link;
+        font-size: 1.2rem;
 
-        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout) {
+        @media (min-width: $mobile-layout-breakpoint) {
             font-size: 1.5rem;
+        }
+
+        @media (min-width: $notebook-layout) {
+            font-size: $link-size;
         }
     }
 }
@@ -206,21 +274,19 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-bottom: 18%;
     gap: 1.6rem;
-    font-size: 1.8rem;
 
-    @media screen and ($notebook-layout-breakpoint <= width <= $notebook-layout) {
+    font-size: 1.2rem;
+    margin-bottom: 10%;
+
+    @media (min-width: $mobile-layout-breakpoint) {
         font-size: 1.4rem;
         margin-bottom: 14%;
     }
-    @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
-        font-size: 1.4rem;
-        margin-bottom: 10%;
-    }
-    @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
-        font-size: 1.2rem;
-        margin-bottom: 10%;
+
+    @media (min-width: $notebook-layout-breakpoint) {
+        font-size: 1.8rem;
+        margin-bottom: 18%;
     }
 }
 

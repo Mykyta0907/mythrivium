@@ -6,11 +6,11 @@ import { usePathname } from "next/navigation";
 import { memo, useCallback } from "react";
 import { pages } from "@/constants/constants";
 import { usePagesNavigation } from "@/hooks/usePagesNavigation";
-import RotableHeader from "@/components/ui/header/RotableHeader";
-import DefaultHeader from "@/components/ui/header/DefaultHeader";
-import MobileHeader from "@/components/ui/header/MobileHeader";
+import RotableHeader from "@/components/ui/header/ui/RotableHeader";
+import DefaultHeader from "@/components/ui/header/ui/DefaultHeader";
+import MobileHeader from "@/components/ui/header/ui/MobileHeader";
 import "./Header.scss";
-import ModalHeader from "@/components/ui/header/ModalHeader";
+import ModalHeader from "@/components/ui/header/ui/ModalHeader";
 
 
 function Header({ type = "default", className, classNameSvg, toggleModal }) {

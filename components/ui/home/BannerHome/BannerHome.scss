@@ -2,15 +2,11 @@
 @use '../../../../styles/abstracts' as *;
 @use '../../../../styles/animation' as animation;
 
-
 .home-content {
     width: 100%;
-    max-height: 500px;
+    max-height: 420px;
     margin-top: 2rem;
 
-    @media screen and ($mobile-layout <= width <= $notebook-layout) {
-        max-height: 420px;
-    }
 
     .marquee-container {
         width: 100%;
@@ -27,57 +23,51 @@
     }
 
     .marquee-nft-txt {
-        margin-top: 40px;
+        margin-top: 30px;
 
         .marquee-txt {
-            letter-spacing: 20px;
-            font-size: 3rem;
+            font-size: 2rem;
+            letter-spacing: 12px;
             text-align: center;
-
-            @media screen and ($mobile-layout <= width <= $notebook-layout) {
-                font-size: 2rem;
-            }
         }
     }
 
     .additional-track {
-        gap: 3rem;
+        gap: 2rem;
     }
 
+
     .gallery-arts {
-        margin-top: 70px;
+        margin-top: 40px;
         justify-content: center;
 
-        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-            margin-top: 50px;
-        }
-        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-            margin-top: 40px;
-        }
-
         .photo-art {
-            width: 720px;
-            height: 320px;
-
-            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-                width: 520px;
-            }
-            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-                width: 420px;
-                height: 220px;
-            }
+            width: 420px;
+            height: 220px;
         }
+    }
+
+
+    .box-line {
+        display: flex;
+        align-items: center;
     }
 
     .header-box-line {
         gap: 3rem;
 
-        @media screen and ($mobile-layout <= width <= $notebook-layout) {
-            gap: 4rem;
-        }
-
         .line-1 {
-            width: 500px;
+            width: 320px;
+        }
+    }
+
+    .footer-box-line {
+        margin-top: 40px;
+        gap: 2rem;
+
+        .line-2 {
+            width: 100%;
+            max-width: 420px;
         }
     }
 
@@ -86,22 +76,73 @@
         color: $main-txt;
     }
 
-    .box-line {
-        display: flex;
-        align-items: center;
-    }
 
-    .footer-box-line {
-        margin-top: 50px;
-        gap: 4rem;
+    @media (min-width: $notebook-layout-breakpoint) {
+        max-height: 420px;
 
-        @media screen and ($mobile-layout <= width <= $notebook-layout) {
-            margin-top: 40px;
-            gap: 2rem;
+        .marquee-nft-txt {
+            .marquee-txt {
+                font-size: 2.5rem;
+                letter-spacing: 16px;
+            }
         }
 
-        .line-2 {
-            width: 960px;
+        .gallery-arts {
+            margin-top: 50px;
+
+            .photo-art {
+                width: 520px;
+                height: 260px;
+            }
+        }
+
+        .header-box-line {
+            gap: 4rem;
+
+            .line-1 {
+                width: 500px;
+            }
+        }
+
+        .footer-box-line {
+            margin-top: 40px;
+            gap: 3rem;
+
+            .line-2 {
+                max-width: 720px;
+            }
+        }
+    }
+
+
+    @media (min-width: $notebook-layout) {
+        max-height: 500px;
+
+        .marquee-nft-txt {
+            margin-top: 40px;
+
+            .marquee-txt {
+                font-size: 3rem;
+                letter-spacing: 20px;
+            }
+        }
+
+        .gallery-arts {
+            margin-top: 70px;
+
+            .photo-art {
+                width: 720px;
+                height: 320px;
+            }
+        }
+
+        .footer-box-line {
+            margin-top: 50px;
+            gap: 4rem;
+
+            .line-2 {
+                max-width: 960px;
+            }
         }
     }
 }

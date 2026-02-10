@@ -1,6 +1,7 @@
 @use '../../../../styles/layout' as *;
 @use '../../../../styles/animation' as animation;
 
+
 .marquee-container {
     width: 100%;
     overflow: hidden;
@@ -16,45 +17,74 @@
 }
 
 .marquee-nft-txt {
-    margin-top: 40px;
+    margin-top: 30px;
 
     .marquee-txt {
-        letter-spacing: 20px;
-        font-size: 3rem;
+        font-size: 2rem;
+        letter-spacing: 12px;
         text-align: center;
-
-        @media screen and ($mobile-layout <= width <= $notebook-layout) {
-            font-size: 2rem;
-        }
     }
 }
+
 
 .additional-track {
-    gap: 3rem;
+    gap: 2rem;
 }
+
 
 .gallery-arts {
-    margin-top: 70px;
+    margin-top: 40px;
     justify-content: center;
 
-    @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-        margin-top: 50px;
-    }
-    @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-        margin-top: 40px;
-    }
-
     .photo-art {
-        width: 720px;
-        height: 320px;
+        width: 100%;
+        max-width: 420px;
+        height: 220px;
+    }
+}
 
-        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-            width: 520px;
+
+@media (min-width: $notebook-layout-breakpoint) {
+    .marquee-nft-txt {
+        margin-top: 35px;
+
+        .marquee-txt {
+            font-size: 2.5rem;
+            letter-spacing: 16px;
         }
-        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-            width: 420px;
-            height: 220px;
+    }
+
+    .additional-track {
+        gap: 3rem;
+    }
+
+    .gallery-arts {
+        margin-top: 50px;
+
+        .photo-art {
+            max-width: 520px;
+            height: 260px;
         }
     }
 }
 
+
+@media (min-width: $notebook-layout) {
+    .marquee-nft-txt {
+        margin-top: 40px;
+
+        .marquee-txt {
+            font-size: 3rem;
+            letter-spacing: 20px;
+        }
+    }
+
+    .gallery-arts {
+        margin-top: 70px;
+
+        .photo-art {
+            max-width: 720px;
+            height: 320px;
+        }
+    }
+}

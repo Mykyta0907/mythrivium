@@ -1,4 +1,5 @@
 import BaseServices from "@/components/ui/services/ui/BaseServices/BaseServices";
+import { notFound } from "next/navigation";
 
 
 export const metadata = {
@@ -52,5 +53,8 @@ async function servicesData() {
 
 export default async function Services() {
   const services = await servicesData();
+
+  if (!services) return notFound();
+
   return <BaseServices servicesData = {services}/>;
 }

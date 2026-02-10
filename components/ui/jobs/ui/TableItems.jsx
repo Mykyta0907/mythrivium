@@ -19,7 +19,7 @@ function TableItems({ group }) {
               <Container className = {`${item.styleKey}-content`}>
                 <h2 className = {`${item.styleKey}-l-txt`}>{item.name}</h2>
                 <p className = {`${item.styleKey}-s-txt`}>{item.description}</p>
-                <Link className = 'look-more-txt' href = {`/jobs/${item.styleKey}`}>
+                <Link className = 'look-more-txt' href = {`/jobs/${item.reference}`}>
                   look more
                 </Link>
               </Container>

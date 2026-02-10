@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Button from "@/components/shared/button/Button";
 import Container from "@/components/shared/container/Container";
-import "./Header.scss";
+import "../Header.scss";
 
 
 export default function MobileHeader({ handlePrev, href, handleNext, toggleModal }) {

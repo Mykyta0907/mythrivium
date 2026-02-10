@@ -1,4 +1,5 @@
 import BaseNFT from "@/components/ui/nft/ui/BaseNFT";
+import { notFound } from "next/navigation";
 
 
 export const metadata = {
@@ -48,5 +49,8 @@ async function nftData() {
 
 export default async function NFT() {
   const nft = await nftData();
+
+  if (!nft) return notFound();
+
   return <BaseNFT nftData = {nft}/>;
 }

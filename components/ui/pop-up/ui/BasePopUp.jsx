@@ -7,7 +7,6 @@ import WrapperAdaptive from "@/components/shared/wrapper-adaptive/WrapperAdaptiv
 export default function BasePopUp({ foundItem }) {
   const { images, name, collectionDescription } = foundItem || {};
 
-  console.log("foundItem", foundItem);
   return (
       <WrapperAdaptive size = {1150} mobileVersion = {
         <PopUpMobile imagesArray = {images} name = {name} body = {collectionDescription}/>
