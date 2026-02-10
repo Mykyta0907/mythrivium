@@ -1,13 +1,14 @@
 import PropTypes from 'prop-types';
+import Container from "@/components/shared/container/Container";
 import './MobileBody.scss';
 
 export default function MobileBody ({firstList, secondList}) {
 
     return (
-        <div className = 'mobile-container-services'>
+        <Container className = 'mobile-container-services'>
             {firstList}
             {secondList}
-        </div>
+        </Container>
     )
 }
 
