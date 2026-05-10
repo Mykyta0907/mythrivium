@@ -1,0 +1,25 @@
+"use client";
+
+
+import { memo } from "react";
+import WrapperAdaptive from "@/components/shared/wrapper-adaptive/WrapperAdaptive";
+import JobsDesktop from "@/components/ui/jobs/ui/JobsDesktop";
+import JobsMobile from "@/components/ui/jobs/ui/JobsMobile";
+import { JobData } from "@/types/global";
+
+
+function JobsBase({ jobsData }: { jobsData: JobData[] }) {
+  const firstGroup = jobsData.slice(0, 2); /// make slicer
+  const secondGroup = jobsData.slice(2, 4);
+  const thirdGroup = jobsData.slice(4, 6);
+
+  return (
+      <WrapperAdaptive size = {1150} mobileVersion = {
+        <JobsMobile items = {jobsData}/>} desktopVersion = {
+        <JobsDesktop firstGroup = {firstGroup} secondGroup = {secondGroup} thirdGroup = {thirdGroup}/>
+      }/>
+  );
+}
+
+
+export default memo(JobsBase);
