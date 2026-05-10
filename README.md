@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mythrivium NFT Studio
 
-## Getting Started
+Mythrivium is a creative NFT studio specializing in crafting unique digital collections and art projects for blockchain platforms. We bring together artists, developers, and marketers to turn ideas into sought-after tokens that inspire and deliver value to their owners.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Sass (SCSS)](https://sass-lang.com/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
+- **Database**: [MongoDB](https://www.mongodb.com/)
+- **Form Handling**: [React Hook Form](https://react-hook-form.com/) with [Zod](https://zod.dev/) validation
+- **Mailing**: [Nodemailer](https://nodemailer.com/)
+- **Media Hosting**: [Cloudinary](https://cloudinary.com/)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📦 Key Features
 
-You can start editing the page by modifying `app/page.jsx`. The page auto-updates as you edit the file.
+- **Dynamic NFT Showcase**: Explore various NFT collections including 2D generative art, animated NFTs, and 3D rotatable tokens.
+- **Service Listings**: Detailed information about studio services (Art creation, Development, Marketing).
+- **Job Opportunities**: Explore career openings within the studio.
+- **Contact Form**: Direct communication channel using SMTP (Nodemailer).
+- **Adaptive Design**: Fully responsive UI with specific layouts for mobile and desktop.
+- **Advanced Animations**: Smooth transitions and interactive elements powered by Framer Motion.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Getting Started
 
-## Learn More
+### Prerequisites
 
-To learn more about Next.js, take a look at the following resources:
+- Node.js 18.x or later
+- MongoDB instance (local or Atlas)
+- Email account for SMTP (Gmail recommended)
+- Cloudinary account
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Installation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Clone the repository**:
+   ```bash
+   git clone https://gitlab.com/mykyta0907/mythrivium.git
+   cd mythrivium
+   ```
 
-## Deploy on Vercel
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Environment Variables**:
+   Create a `.env` file in the root directory and add the following:
+   ```env
+   MONGODB_URI=your_mongodb_connection_string
+   MONGODB_DB=mythrivium
+   EMAIL_USER=your_email@gmail.com
+   EMAIL_PASSWORD=your_app_specific_password
+   CLOUDINARY_URL=your_cloudinary_url
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the app**:
+   Navigate to [http://localhost:3000](http://localhost:3000).
+
+## 📂 Project Structure
+
+- `app/`: Next.js App Router (pages and API routes).
+- `components/`: Reusable UI components (Shared and Feature-specific).
+- `helper/`: Utility functions (DB connection, Cloudinary, etc.).
+- `hooks/`: Custom React hooks.
+- `schemas/`: Zod validation schemas.
+- `styles/`: Global styles and SCSS variables.
+- `types/`: TypeScript interfaces and type definitions.
+- `constants/`: Static data and configuration.
+
+## 📜 Scripts
+
+- `npm run dev`: Starts development server with linting.
+- `npm run build`: Builds the application for production.
+- `npm run start`: Starts the production server.
+- `npm run lint:fix`: Runs ESLint and fixes auto-fixable issues.
+- `npx tsc --noEmit`: Performs TypeScript type checking.
+
+

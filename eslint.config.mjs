@@ -1,14 +1,55 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import tsPlugin from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
+import reactPlugin from "eslint-plugin-react";
+import unusedImportsPlugin from "eslint-plugin-unused-imports";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
 
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [...compat.extends("next/core-web-vitals")];
+const eslintConfig = [
+    {
+        ignores: ["node_modules/**", ".next/**", "dist/**", "components/ui/**"],
+    },
+    {
+        files: ["**/*.{ts,tsx,js,jsx}"],
+        languageOptions: {
+            parser: tsParser,
+            parserOptions: {
+                ecmaVersion: "latest",
+                sourceType: "module",
+                ecmaFeatures: {jsx: true},
+                project: "./tsconfig.json",
+            },
+        },
+        plugins: {
+            react: reactPlugin,
+            "@typescript-eslint": tsPlugin,
+            "unused-imports": unusedImportsPlugin,
+        },
+        rules: {
+            semi: ["error", "always"],
+            quotes: ["error", "double"],
+            "prefer-arrow-callback": ["error"],
+            "prefer-template": ["error"],
+            indent: "off",
+            "no-mixed-spaces-and-tabs": ["error", "smart-tabs"],
+            "no-console": "warn",
+            "no-debugger": "warn",
+            "@typescript-eslint/no-explicit-any": "error",
+            "@typescript-eslint/no-unused-vars": [
+                "warn",
+                {argsIgnorePattern: "^_", varsIgnorePattern: "^_"},
+            ],
+            "unused-imports/no-unused-imports": "warn",
+            "unused-imports/no-unused-vars": [
+                "warn",
+                {vars: "all", varsIgnorePattern: "^_", args: "after-used", argsIgnorePattern: "^_"},
+            ],
+            "react/react-in-jsx-scope": "off",
+            "react/prop-types": "off",
+        },
+        settings: {
+            react: {version: "detect"},
+        },
+    },
+];
 
 export default eslintConfig;
