@@ -8,7 +8,7 @@ export async function GET() {
     const db = client.db(process.env.MONGODB_DB);
     const dataServices = await db.collection("services").find({}).toArray();
 
-    if (!dataServices || dataServices.length === 0){
+    if (!dataServices || dataServices.length === 0) {
       return NextResponse.json({ message: "No services nft found" }, { status: 404 });
     }
 
@@ -16,7 +16,7 @@ export async function GET() {
 
   }
   catch (error) {
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: `Internal Server Error: ${ error }` }, { status: 500 });
   }
 }
 

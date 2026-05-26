@@ -11,13 +11,13 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       slug: slug,
     });
 
-    if (!gallery){
+    if (!gallery) {
       return NextResponse.json({ error: "Gallery not found" }, { status: 404 });
     }
 
     return NextResponse.json(gallery);
   }
   catch (error) {
-    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
+    return NextResponse.json({ error: `Internal Server Error: ${ error }` }, { status: 500 });
   }
 }
