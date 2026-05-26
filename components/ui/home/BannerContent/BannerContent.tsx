@@ -22,29 +22,26 @@ function BannerContent({ dataHome }: { dataHome: HomeData[] }) {
 
   return (
       <>
-        <Container className="marquee-nft-txt marquee-container">
-          <Container className="marquee-track">
-            <Container className="marquee-content">
-              <h1 className="marquee-txt">
+        <Container className = "marquee-nft-txt marquee-container">
+          <Container className = "marquee-track">
+            <Container className = "marquee-content">
+              <h1 className = "marquee-txt">
                 { arrayText.map((text) => text) }
               </h1>
             </Container>
           </Container>
         </Container>
-        <Container className="marquee-container gallery-arts">
-          <Container className="marquee-track">
-            <List className="marquee-content additional-track">
-              { dataHome.map((item) => {
+        <Container className = "marquee-container gallery-arts">
+          <Container className = "marquee-track">
+            <List className = "marquee-content additional-track">
+              { [
+                ...dataHome,
+                ...dataHome,
+              ].map((item, index) => {
                 return (
-                    <Item key={ item._id }>
-                      <Image width={ 500 } height={ 500 } className="photo-art" alt="photo" src={ item?.image }/>
-                    </Item>
-                );
-              }) }
-              { dataHome.map((item) => {
-                return (
-                    <Item key={ item._id }>
-                      <Image width={ 500 } height={ 500 } className="photo-art" alt="photo" src={ item?.image }/>
+                    <Item key = { index }>
+                      <Image width = { 500 } height = { 500 } className = "photo-art" alt = "photo"
+                             src = { item?.image } />
                     </Item>
                 );
               }) }

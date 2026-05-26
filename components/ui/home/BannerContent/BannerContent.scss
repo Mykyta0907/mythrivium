@@ -29,6 +29,10 @@
 
 .additional-track {
     gap: 2rem;
+
+    &:hover {
+        animation-play-state: paused;
+    }
 }
 
 
