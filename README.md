@@ -4,7 +4,7 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ## 🚀 Tech Stack
 
-- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Sass (SCSS)](https://sass-lang.com/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
@@ -26,7 +26,7 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ### Prerequisites
 
-- Node.js 18.x or later
+- Node.js 20.x or later
 - MongoDB instance (local or Atlas)
 - Email account for SMTP (Gmail recommended)
 - Cloudinary account
