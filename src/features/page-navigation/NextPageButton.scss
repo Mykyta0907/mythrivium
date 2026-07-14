@@ -1,0 +1,29 @@
+@use '../../shared/styles/animation' as animation;
+@use '../../shared/styles/layout' as *;
+
+
+.btn-next {
+    margin-top: 14%;
+    margin-left: 18%;
+    background: none;
+    border: none;
+    width: 50px;
+    height: 50px;
+
+    @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout) {
+        margin-left: 24%;
+    }
+    @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+        display: none;
+    }
+
+    .btn-next-txt {
+        font-size: 1.2rem;
+        font-style: italic;
+    }
+}
+
+.animated-component {
+    @include animation.animated-component;
+}
+

@@ -1,0 +1,10 @@
+@use '../../shared/styles/abstracts' as *;
+.table-banner-social{
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    height: 100vh;
+    gap: 2rem;
+    overflow: hidden;
+    border-right: $main-txt solid 1px;
+}

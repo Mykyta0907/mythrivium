@@ -1,5 +1,0 @@
-import Streaming from "@/components/layout/streaming/Streaming";
-
-export default function LoadingAbout() {
-    return <Streaming/>;
-}

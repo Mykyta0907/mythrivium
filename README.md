@@ -4,7 +4,7 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ## 🚀 Tech Stack
 
-- **Framework**: [Next.js 15 (App Router)](https://nextjs.org/)
+- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Sass (SCSS)](https://sass-lang.com/)
 - **Animations**: [Framer Motion](https://www.framer.com/motion/)
@@ -26,7 +26,7 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ### Prerequisites
 
-- Node.js 18.x or later
+- Node.js 20.x or later
 - MongoDB instance (local or Atlas)
 - Email account for SMTP (Gmail recommended)
 - Cloudinary account
@@ -64,14 +64,23 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ## 📂 Project Structure
 
-- `app/`: Next.js App Router (pages and API routes).
-- `components/`: Reusable UI components (Shared and Feature-specific).
-- `helper/`: Utility functions (DB connection, Cloudinary, etc.).
-- `hooks/`: Custom React hooks.
-- `schemas/`: Zod validation schemas.
-- `styles/`: Global styles and SCSS variables.
-- `types/`: TypeScript interfaces and type definitions.
-- `constants/`: Static data and configuration.
+The codebase follows [Feature-Sliced Design](https://feature-sliced.design/). Each layer may only
+import from the layers below it (`app` → `views` → `widgets` → `features` → `entities` → `shared`).
+
+- `src/app/`: Next.js App Router (routes, layouts, API routes).
+- `src/views/`: Page-level compositions rendered directly by `app/**/page.tsx` (e.g. `HomeBase`, `JobsDesktop`).
+- `src/widgets/`: Self-contained composite UI blocks assembled from features/entities (`Header`, `Footer`, the contact form, banners).
+- `src/features/`: Reusable interactive functionality (accordion, drag-and-scroll, page navigation, the job pop-up).
+- `src/entities/`: Business-entity display building blocks (job/NFT/service cards and lists).
+- `src/shared/`: Business-agnostic, reusable primitives and infrastructure:
+  - `shared/ui/`: UI kit (`Button`, `Container`, `List`, `Skeleton`, `Wrapper`, ...).
+  - `shared/hooks/`: Custom React hooks.
+  - `shared/lib/`: Pure utility functions.
+  - `shared/api/`: External service access (MongoDB, Cloudinary).
+  - `shared/schemas/`: Zod validation schemas.
+  - `shared/styles/`: Global SCSS variables, mixins, and animation variants.
+  - `shared/types/`: TypeScript interfaces and type definitions.
+  - `shared/config/`: Static data and configuration.
 
 ## 📜 Scripts
 

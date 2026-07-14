@@ -1,0 +1,94 @@
+@use '../../shared/styles/layout' as *;
+@use '../../shared/styles/animation' as animation;
+
+
+.marquee-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.marquee-track {
+    display: flex;
+    white-space: nowrap;
+}
+
+.marquee-content {
+    @include animation.marquee-content;
+}
+
+.marquee-nft-txt {
+    margin-top: 30px;
+
+    .marquee-txt {
+        font-size: 2rem;
+        letter-spacing: 12px;
+        text-align: center;
+    }
+}
+
+
+.additional-track {
+    gap: 2rem;
+
+    &:hover {
+        animation-play-state: paused;
+    }
+}
+
+
+.gallery-arts {
+    margin-top: 40px;
+    justify-content: center;
+
+    .photo-art {
+        width: 100%;
+        max-width: 420px;
+        height: 220px;
+    }
+}
+
+
+@media (min-width: $notebook-layout-breakpoint) {
+    .marquee-nft-txt {
+        margin-top: 35px;
+
+        .marquee-txt {
+            font-size: 2.5rem;
+            letter-spacing: 16px;
+        }
+    }
+
+    .additional-track {
+        gap: 3rem;
+    }
+
+    .gallery-arts {
+        margin-top: 50px;
+
+        .photo-art {
+            max-width: 520px;
+            height: 260px;
+        }
+    }
+}
+
+
+@media (min-width: $notebook-layout) {
+    .marquee-nft-txt {
+        margin-top: 40px;
+
+        .marquee-txt {
+            font-size: 3rem;
+            letter-spacing: 20px;
+        }
+    }
+
+    .gallery-arts {
+        margin-top: 70px;
+
+        .photo-art {
+            max-width: 720px;
+            height: 320px;
+        }
+    }
+}
