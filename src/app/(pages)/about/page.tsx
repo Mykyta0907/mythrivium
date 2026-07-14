@@ -1,4 +1,4 @@
-import AboutBase from "@/components/ui/about/ui/AboutBase";
+import AboutBase from "@/views/about/AboutBase";
 import { Metadata } from "next";
 
 

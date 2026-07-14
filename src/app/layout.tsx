@@ -1,6 +1,6 @@
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import SplashLayout from "@/components/layout/splash/SplashLayout";
+import SplashLayout from "@/widgets/splash/SplashLayout";
 import "./globals.scss";
 
 

@@ -1,7 +1,7 @@
-import BaseServices from "@/components/ui/services/ui/BaseServices/BaseServices";
+import BaseServices from "@/views/services/BaseServices";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getServicesData } from "@/helper/data";
+import { getServicesData } from "@/shared/api/data";
 
 
 export const revalidate = 5000;

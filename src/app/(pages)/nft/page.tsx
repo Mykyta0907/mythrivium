@@ -1,7 +1,7 @@
-import BaseNFT from "@/components/ui/nft/ui/BaseNFT";
+import BaseNFT from "@/views/nft/BaseNFT";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getNftData } from "@/helper/data";
+import { getNftData } from "@/shared/api/data";
 
 
 export const revalidate = 5000;

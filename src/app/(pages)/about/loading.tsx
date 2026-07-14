@@ -1,4 +1,4 @@
-import Streaming from "@/components/layout/streaming/Streaming";
+import Streaming from "@/widgets/streaming/Streaming";
 
 export default function LoadingAbout() {
     return <Streaming/>;

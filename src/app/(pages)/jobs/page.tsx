@@ -1,7 +1,7 @@
-import JobsBase from "@/components/ui/jobs/ui/JobsBase";
+import JobsBase from "@/views/jobs/JobsBase";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getJobsData } from "@/helper/data";
+import { getJobsData } from "@/shared/api/data";
 
 
 export const revalidate = 5000;

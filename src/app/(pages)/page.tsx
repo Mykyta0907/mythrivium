@@ -1,6 +1,6 @@
-import HomeBase from "@/components/ui/home/HomeBase/HomeBase";
+import HomeBase from "@/views/home/HomeBase";
 import { notFound } from "next/navigation";
-import { getHomeData } from "@/helper/data";
+import { getHomeData } from "@/shared/api/data";
 
 
 export const revalidate = 3600;

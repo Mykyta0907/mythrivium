@@ -64,14 +64,23 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ## 📂 Project Structure
 
-- `src/app/`: Next.js App Router (pages and API routes).
-- `src/components/`: Reusable UI components (Shared and Feature-specific).
-- `src/helper/`: Utility functions (DB connection, Cloudinary, etc.).
-- `src/hooks/`: Custom React hooks.
-- `src/schemas/`: Zod validation schemas.
-- `src/styles/`: Global styles and SCSS variables.
-- `src/types/`: TypeScript interfaces and type definitions.
-- `src/constants/`: Static data and configuration.
+The codebase follows [Feature-Sliced Design](https://feature-sliced.design/). Each layer may only
+import from the layers below it (`app` → `views` → `widgets` → `features` → `entities` → `shared`).
+
+- `src/app/`: Next.js App Router (routes, layouts, API routes).
+- `src/views/`: Page-level compositions rendered directly by `app/**/page.tsx` (e.g. `HomeBase`, `JobsDesktop`).
+- `src/widgets/`: Self-contained composite UI blocks assembled from features/entities (`Header`, `Footer`, the contact form, banners).
+- `src/features/`: Reusable interactive functionality (accordion, drag-and-scroll, page navigation, the job pop-up).
+- `src/entities/`: Business-entity display building blocks (job/NFT/service cards and lists).
+- `src/shared/`: Business-agnostic, reusable primitives and infrastructure:
+  - `shared/ui/`: UI kit (`Button`, `Container`, `List`, `Skeleton`, `Wrapper`, ...).
+  - `shared/hooks/`: Custom React hooks.
+  - `shared/lib/`: Pure utility functions.
+  - `shared/api/`: External service access (MongoDB, Cloudinary).
+  - `shared/schemas/`: Zod validation schemas.
+  - `shared/styles/`: Global SCSS variables, mixins, and animation variants.
+  - `shared/types/`: TypeScript interfaces and type definitions.
+  - `shared/config/`: Static data and configuration.
 
 ## 📜 Scripts
 

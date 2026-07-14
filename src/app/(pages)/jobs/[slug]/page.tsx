@@ -1,7 +1,7 @@
-import BasePopUp from "@/components/ui/pop-up/ui/BasePopUp";
+import BasePopUp from "@/views/job-details/BasePopUp";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getGalleryItem } from "@/helper/data";
+import { getGalleryItem } from "@/shared/api/data";
 
 
 export const dynamic = "force-dynamic";

@@ -1,4 +1,4 @@
-import ContactsBase from "@/components/ui/contacts/ui/ContactsBase";
+import ContactsBase from "@/views/contacts/ContactsBase";
 
 
 export const metadata = {

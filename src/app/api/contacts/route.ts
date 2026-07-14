@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 import { NextResponse, NextRequest } from "next/server";
-import { contactRequestSchema } from "@/schemas/schemas";
+import { contactRequestSchema } from "@/shared/schemas/schemas";
 
 
 export async function POST(req: NextRequest) {
