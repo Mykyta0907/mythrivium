@@ -1,0 +1,134 @@
+@use '../../../../../styles/layout' as *;
+@use '../../../../../styles/abstracts' as *;
+
+
+.form-item {
+    width: 320px;
+    height: 200px;
+    margin-top: 2rem;
+
+    @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 300px;
+        margin-top: 1rem;
+    }
+
+    .form-input-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+
+        @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 70%;
+        }
+        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+            width: 50%;
+        }
+
+        .form-control {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            border-bottom: $main-txt solid 1px;
+            outline: none;
+            padding: 0.75rem;
+
+            @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout) {
+                font-size: .8rem;
+            }
+            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                font-size: .6rem;
+            }
+        }
+    }
+
+    .checkbox {
+        display: flex;
+        justify-content: space-between;
+        align-content: center;
+        margin-top: 1rem;
+        gap: 1rem;
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+
+            input[type="checkbox"] {
+                width: 1rem;
+                height: 1rem;
+                position: relative;
+                border-radius: 2px;
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                background: transparent;
+                border: 1px solid $main-txt;
+
+                @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                    width: .7rem;
+                    height: .7rem;
+                }
+            }
+
+            input[type="checkbox"]:checked::before {
+                content: "";
+                position: absolute;
+                top: 2.2px;
+                left: 2.4px;
+                width: 10px;
+                height: 9px;
+                background: whitesmoke;
+                border-radius: 10%;
+
+                @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout) {
+                    width: 7px;
+                    height: 6px;
+                    top: 2px;
+                    left: 1px;
+                }
+                @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                    width: 7px;
+                    height: 6px;
+                    top: 1px;
+                    left: 0.8px;
+                }
+            }
+
+            .checkbox-txt {
+                font-size: 1rem;
+
+                @media screen and ($notebook-layout-breakpoint <= width <= $additional-notebook-layout) {
+                    font-size: .8rem;
+                }
+                @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                    font-size: .6rem;
+                }
+            }
+        }
+
+        .btn-send {
+            font-style: italic;
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 1rem;
+        }
+    }
+
+    .alert-danger {
+        color: $alert-danger;
+    }
+
+    .alert-success {
+        color: $alert-success;
+        margin-top: 1rem;
+    }
+}

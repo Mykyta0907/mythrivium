@@ -2,12 +2,14 @@ import tsPlugin from "@typescript-eslint/eslint-plugin";
 import tsParser from "@typescript-eslint/parser";
 import reactPlugin from "eslint-plugin-react";
 import unusedImportsPlugin from "eslint-plugin-unused-imports";
+import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 
 
 const eslintConfig = [
     {
-        ignores: ["node_modules/**", ".next/**", "dist/**", "components/ui/**"],
+        ignores: ["node_modules/**", ".next/**", "dist/**"],
     },
+    ...nextCoreWebVitals,
     {
         files: ["**/*.{ts,tsx,js,jsx}"],
         languageOptions: {

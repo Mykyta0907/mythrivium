@@ -64,14 +64,14 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ## 📂 Project Structure
 
-- `app/`: Next.js App Router (pages and API routes).
-- `components/`: Reusable UI components (Shared and Feature-specific).
-- `helper/`: Utility functions (DB connection, Cloudinary, etc.).
-- `hooks/`: Custom React hooks.
-- `schemas/`: Zod validation schemas.
-- `styles/`: Global styles and SCSS variables.
-- `types/`: TypeScript interfaces and type definitions.
-- `constants/`: Static data and configuration.
+- `src/app/`: Next.js App Router (pages and API routes).
+- `src/components/`: Reusable UI components (Shared and Feature-specific).
+- `src/helper/`: Utility functions (DB connection, Cloudinary, etc.).
+- `src/hooks/`: Custom React hooks.
+- `src/schemas/`: Zod validation schemas.
+- `src/styles/`: Global styles and SCSS variables.
+- `src/types/`: TypeScript interfaces and type definitions.
+- `src/constants/`: Static data and configuration.
 
 ## 📜 Scripts
 

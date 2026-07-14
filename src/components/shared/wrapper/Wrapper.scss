@@ -1,0 +1,788 @@
+@use '../../../styles/layout' as *;
+@use '../../../styles/abstracts' as *;
+@use '../../../styles/animation' as animation;
+.contacts {
+    width: 100%;
+    height: 100%;
+    margin-top: 8rem;
+
+    @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+        margin-top: 10rem;
+    }
+}
+
+.mobile-contacts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    margin-top: 8rem;
+
+    @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+        margin-top: 10rem;
+    }
+
+    .mobile-form-header {
+        width: 420px;
+        height: 100px;
+        text-align: center;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+            width: 200px;
+            height: 50px;
+        }
+        @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+            width: 200px;
+            height: 80px;
+        }
+
+        .form-txt {
+            font-size: 1.5rem;
+
+            @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+                font-size: 1rem;
+            }
+            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                font-size: .8rem;
+            }
+        }
+    }
+}
+
+.table-about {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    gap: 2rem;
+}
+
+.mobile-about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 10rem auto;
+    width: 100%;
+    height: 100%;
+    gap: 2rem;
+}
+
+.jobs-table {
+    width: 100%;
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+
+    .first-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        gap: 6rem;
+        border-top: $main-txt 1px solid;
+
+        .cyber-girl-item {
+            display: flex;
+            gap: 2rem;
+            text-align: left;
+            align-items: center;
+
+            .cyber-girl-content {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+
+                .cyber-girl-l-txt {
+                    font-size: 24px;
+                }
+
+                .cyber-girl-s-txt {
+                    font-size: 16px;
+                    width: 420px;
+                }
+            }
+        }
+
+        .cyko-item {
+            display: flex;
+            gap: 2rem;
+            text-align: left;
+            align-items: center;
+            overflow: hidden;
+            margin-left: 20px;
+
+            .cyko-content {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+
+
+                .cyko-l-txt {
+                    font-size: 24px;
+                }
+
+                .cyko-s-txt {
+                    font-size: 16px;
+                    width: 420px;
+                }
+            }
+        }
+    }
+
+    .second-section {
+        display: flex;
+        align-items: center;
+        position: relative;
+        gap: 6rem;
+        width: 100%;
+        border-top: $main-txt 1px solid;
+
+        .kittens-item {
+            display: flex;
+            position: relative;
+            gap: 2rem;
+            text-align: left;
+            right: 18rem;
+            align-items: center;
+
+            .kittens-content {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                z-index: 1;
+
+                .kittens-l-txt {
+                    font-size: 24px;
+                }
+
+                .kittens-s-txt {
+                    font-size: 16px;
+                    width: 420px;
+                }
+            }
+        }
+
+        .mentals-item {
+            display: flex;
+            gap: 2rem;
+            text-align: left;
+            align-items: center;
+            position: absolute;
+            right: 12px;
+
+            .mentals-content {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+
+                .mentals-l-txt {
+                    font-size: 24px;
+
+                }
+
+                .mentals-s-txt {
+                    font-size: 16px;
+                    width: 420px;
+                }
+            }
+        }
+    }
+
+    .third-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6rem;
+        width: 100%;
+        border-top: $main-txt 1px solid;
+        border-bottom: $main-txt 1px solid;
+
+        .doomsday-item {
+            display: flex;
+            gap: 2rem;
+            text-align: left;
+            align-items: center;
+
+            .doomsday-content {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+
+                .doomsday-l-txt {
+                    font-size: 24px;
+                }
+
+                .doomsday-s-txt {
+                    font-size: 16px;
+                    width: 420px;
+                }
+            }
+        }
+
+        .bulldogs-item {
+            display: flex;
+            gap: 2rem;
+            text-align: left;
+            align-items: center;
+            overflow: hidden;
+
+            .bulldogs-content {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+
+                .bulldogs-l-txt {
+                    font-size: 24px;
+                }
+
+                .bulldogs-s-txt {
+                    font-size: 16px;
+                    width: 420px;
+                }
+            }
+        }
+    }
+
+    .look-more-txt {
+        font-size: 13px;
+        font-style: italic;
+    }
+}
+
+.jobs-mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+
+    .slide-txt {
+        display: flex;
+        gap: 1rem;
+        position: absolute;
+        bottom: 2rem;
+        right: 1rem;
+        width: 200px;
+        font-size: 1rem;
+        font-style: italic;
+        justify-content: center;
+
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            bottom: 1rem;
+            font-size: 0.9rem;
+            right: 0;
+        }
+    }
+
+    .mobile-look-more-txt {
+        font-size: 13px;
+        font-style: italic;
+        color: $main-txt;
+        cursor: pointer;
+        margin-top: auto;
+    }
+}
+
+.nft {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+
+    .first-cube {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        width: 85%;
+        height: 100vh;
+        border: $main-txt 1px solid;
+        border-bottom: none;
+        border-top: none;
+
+
+        .twoD-art {
+            display: flex;
+            flex-direction: column;
+            width: 160px;
+            height: 160px;
+            gap: 0.5rem;
+            position: relative;
+            top: -9rem;
+            right: 1rem;
+
+            .twoD-photo {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        .nft-collection-art {
+            display: flex;
+            flex-direction: column;
+            width: 160px;
+            height: 160px;
+            gap: 0.5rem;
+            position: relative;
+            top: -10rem;
+            left: 1rem;
+
+            .nft-collection-photo {
+                width: 160px;
+                height: 160px;
+            }
+        }
+
+        .second-cube {
+            display: flex;
+            align-items: center;
+            position: relative;
+            justify-content: center;
+            flex-direction: row;
+            width: 700px;
+            height: 700px;
+            border: $main-txt 1px solid;
+
+            .nft-animated-art {
+                display: flex;
+                width: 160px;
+                height: 160px;
+                gap: 0.5rem;
+                flex-direction: row;
+                position: relative;
+                top: 16.9rem;
+                right: 0.6rem;
+                text-align: left;
+
+                .nft-animated-photo {
+                    width: 160px;
+                    height: 100%;
+                }
+            }
+
+            .nfts-games-art {
+                display: flex;
+                flex-direction: row;
+                width: 170px;
+                height: 170px;
+                gap: 0.5rem;
+                position: absolute;
+                left: 20rem;
+                top: 0;
+                text-align: left;
+
+                .nfts-games-photo {
+                    width: 170px;
+                    height: 170px;
+                }
+            }
+
+            .threeD-art {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 160px;
+                height: 160px;
+                position: relative;
+                top: 15.2rem;
+                left: 0.6rem;
+                text-align: left;
+
+                .threeD-photo {
+                    width: 160px;
+                    height: 160px;
+                }
+            }
+
+            .third-cube {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 360px;
+                height: 360px;
+                border: $main-txt 1px solid;
+
+                .nft-rotatable-photo {
+                    display: flex;
+                    flex-direction: column;
+                    width: 160px;
+                    height: 160px;
+                    position: relative;
+                    bottom: 1.3rem;
+                    right: 1.5rem;
+                    gap: 0.5rem;
+
+                    .nft-rotatable-art {
+                        width: 150px;
+                        height: 150px;
+                    }
+                }
+
+                .last-cube {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 150px;
+                    height: 150px;
+                    border: $main-txt 1px solid;
+                    position: relative;
+                    right: 2.1rem;
+                }
+            }
+        }
+    }
+}
+
+.nft-mobile {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    margin-top: 1.2rem;
+    height: 100%;
+    flex-direction: column;
+
+    .box-style {
+        display: flex;
+        width: 440px;
+        height: 218px;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 360px;
+            height: 190px;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            width: 300px;
+            height: 200px;
+        }
+
+        .twoD-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            height: 100%;
+
+            .twoD-box-txt {
+                text-align: left;
+                width: 105px;
+                font-size: 1.2rem;
+
+                @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                    font-size: 1rem;
+                    width: 90px;
+                }
+            }
+        }
+
+        .threeD-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            height: 100%;
+
+            .threeD-box-txt {
+                font-size: 1.2rem;
+                width: 105px;
+
+                @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .collections-box {
+            display: flex;
+            gap: 0.5rem;
+            margin: 0.5rem;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+
+            @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                margin: 0.5rem;
+            }
+
+            .collections-box-txt {
+                font-size: 1.2rem;
+                width: 105px;
+
+                @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                    font-size: 1rem;
+                }
+            }
+        }
+
+        .generative-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 100%;
+            margin: 0.5rem;
+            height: 100%;
+
+            @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                margin: 0.5rem;
+            }
+
+            .generative-box-txt {
+                font-size: 1.2rem;
+                width: 105px;
+
+                @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                    font-size: 1rem;
+                }
+            }
+        }
+    }
+
+    .middle-box-style {
+        display: flex;
+        width: 440px;
+        height: 180px;
+        padding: 1rem;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 380px;
+            height: 160px;
+
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            width: 300px;
+            height: 160px;
+        }
+
+        .animated-box {
+            display: flex;
+            justify-content: left;
+            gap: 0.5rem;
+            width: 100%;
+            height: 100%;
+
+            .animated-box-txt {
+                font-size: 1.2rem;
+                width: 120px;
+
+                @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                    font-size: 1rem;
+                    width: 100px;
+                }
+            }
+        }
+    }
+
+    .last-box-style {
+        display: flex;
+        width: 440px;
+        height: 150px;
+        padding: 1rem;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 380px;
+            height: 130px;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            width: 300px;
+            height: 140px;
+        }
+
+        .games-box {
+            display: flex;
+            justify-content: right;
+            gap: 0.5rem;
+            width: 100%;
+            height: 100%;
+
+            .games-box-txt {
+                text-align: right;
+                font-size: 1.2rem;
+                width: 120px;
+
+                @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+                    font-size: 1rem;
+                    width: 100px;
+                }
+            }
+        }
+    }
+
+    .box-hr {
+        width: 100%;
+        height: 1px;
+        color: $main-txt;
+    }
+
+    .nft-photo {
+        width: 150px;
+        height: 150px;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $additional-notebook-layout) {
+            width: 140px;
+            height: 140px;
+        }
+        @media screen and ($mobile-layout <= width <= $additional-notebook-layout) {
+            width: 120px;
+            height: 120px;
+        }
+    }
+}
+
+.table-popUp {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.mobile-popUp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-content: center;
+    width: 100%;
+    height: 100%;
+
+    .header-popUp {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.8rem;
+
+        .mobile-description-name {
+            font-size: 2rem;
+
+            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint){
+                font-size: 1.3rem;
+            }
+        }
+
+        .mobile-description-cross {
+            width: 40px;
+            height: 40px;
+            font-size: 2rem;
+            background: none;
+            border: none;
+            outline: none;
+
+            @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint){
+                width: 20px;
+                height: 20px;
+                font-size: 1.1rem;
+            }
+        }
+    }
+}
+
+.splash-screen {
+    width: 100%;
+    height: 100%;
+
+    .splash-l-txt {
+        padding: 2rem;
+        font-size: 2rem;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+            padding: 1rem;
+            font-size: 1.6rem;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
+            padding: 1rem;
+            font-size: 1.4rem;
+        }
+    }
+
+    .splash-content {
+        margin-top: 30%;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+            margin-top: 40%;
+        }
+        @media screen and ($mobile-second-layout-breakpoint <= width <= $mobile-layout-breakpoint) {
+            margin-top: 60%;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-second-layout-breakpoint) {
+            margin-top: 70%;
+        }
+
+        .splash-hr {
+            @include animation.splash-hr;
+        }
+
+        .splash-content-txt {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+
+            .dots {
+                @include animation.dots;
+            }
+
+            .splash-s-txt {
+                font-size: 1rem;
+                padding-left: 3rem;
+                padding-top: 1rem;
+
+                @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
+                    font-size: 1.4rem;
+                    padding-left: 2rem;
+                }
+            }
+        }
+    }
+
+
+    .splash-side-txt {
+        width: 310px;
+        position: absolute;
+        font-size: 1.3rem;
+        bottom: 7%;
+        right: 2%;
+        text-align: right;
+
+        @media screen and ($mobile-layout-breakpoint <= width <= $notebook-layout-breakpoint) {
+            width: 290px;
+            overflow: hidden;
+            height: 80px;
+            transform: rotate(90deg);
+            bottom: 20%;
+            right: -10%;
+        }
+        @media screen and ($mobile-second-layout-breakpoint <= width <= $mobile-layout-breakpoint) {
+            width: 250px;
+            font-size: 1.2rem;
+            overflow: hidden;
+            height: 80px;
+            transform: rotate(90deg);
+            bottom: 20%;
+            right: -14%;
+        }
+        @media screen and ($mobile-layout <= width <= $mobile-second-layout-breakpoint) {
+            font-size: 1rem;
+            width: 220px;
+            overflow: hidden;
+            height: 80px;
+            transform: rotate(90deg);
+            bottom: 20%;
+            right: -14%;
+        }
+    }
+}
+
+.streaming-screen{
+    width: 100%;
+    height: 100%;
+
+    .streaming-hr{
+        @include animation.streaming-hr;
+    }
+}
+
