@@ -1,4 +1,6 @@
 @use '../../shared/styles/layout' as *;
+@use '../../shared/styles/abstracts' as *;
+@use '../../shared/styles/animation' as animation;
 
 
 
@@ -18,6 +20,10 @@
         outline: none;
         cursor: pointer;
         font-size: 1.4rem;
+
+        @include focus-ring;
+        @include tap-target(-14px);
+        @include animation.button-feedback;
     }
 
     .description-name {
@@ -53,6 +59,11 @@
                 outline: none;
                 background: none;
                 font-style: italic;
+                padding: 0.5rem;
+                margin: -0.5rem;
+
+                @include focus-ring;
+                @include animation.button-feedback;
             }
         }
     }
@@ -83,7 +94,7 @@
         }
         @media screen and ($mobile-layout <= width <= $mobile-layout-breakpoint) {
             width: 300px;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
         }
     }
 
@@ -105,32 +116,36 @@
                 font-size: 1rem;
                 font-style: italic;
                 outline: none;
-                color: darkgoldenrod;
+                color: $link-txt;
+                position: relative;
+
+                @include focus-ring;
+                @include tap-target(-12px -2px);
+                @include animation.button-feedback;
 
                 @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
                     font-size: 0.8rem;
                 }
             }
 
-            .btn-left-txt {
+            &.btn-left-txt {
                 text-align: left;
 
                 .prev-txt {
                     font-size: 1.2rem;
                     @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-                        font-size: 0.6rem;
+                        font-size: 0.75rem;
                     }
                 }
-
             }
 
-            .btn-right-txt {
+            &.btn-right-txt {
                 text-align: right;
 
                 .next-txt {
                     font-size: 1.2rem;
                     @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint) {
-                        font-size: 0.6rem;
+                        font-size: 0.75rem;
                     }
                 }
             }

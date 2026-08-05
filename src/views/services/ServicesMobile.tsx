@@ -1,8 +1,7 @@
 "use client";
 
 
-import FirstServiceList from "@/entities/service/FirstServiceList";
-import SecondServiceList from "@/entities/service/SecondServiceList";
+import ServiceList from "@/entities/service/ServiceList";
 import Header from "@/widgets/header/Header";
 import MobileBody from "@/widgets/service-list/MobileBody";
 import ModalBar from "@/widgets/modal-bar/ModalBar";
@@ -26,8 +25,8 @@ export default function ServicesMobile({
       <>
         <Header toggleModal = {toggleModal} type = 'mobile' className = 'services-btn-next animated-component'/>
         <section className = 'services'>
-          <MobileBody firstList = {<FirstServiceList data = {firstSlicedData}/>}
-              secondList = {<SecondServiceList data = {secondSlicedData}/>}/>
+          <MobileBody firstList = {<ServiceList data = {firstSlicedData} imageSize = {200}/>}
+              secondList = {<ServiceList data = {secondSlicedData} imageSize = {400}/>}/>
         </section>
         {state && <ModalBar toggleModal = {toggleModal}/>}
       </>

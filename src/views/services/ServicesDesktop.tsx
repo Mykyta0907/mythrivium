@@ -1,6 +1,5 @@
 import Header from "@/widgets/header/Header";
-import FirstServiceList from "@/entities/service/FirstServiceList";
-import SecondServiceList from "@/entities/service/SecondServiceList";
+import ServiceList from "@/entities/service/ServiceList";
 import TableBody from "@/widgets/service-list/TableBody";
 import { ServiceData } from "@/shared/types/global";
 import "./ServicesDesktop.scss";
@@ -18,8 +17,8 @@ export default function ServicesDesktop({
 {
   return (
       <section className = 'services'>
-        <TableBody firstList = {<FirstServiceList data = {firstSlicedData}/>}
-            secondList = {<SecondServiceList data = {secondSlicedData}/>}/>
+        <TableBody firstList = {<ServiceList data = {firstSlicedData} imageSize = {200}/>}
+            secondList = {<ServiceList data = {secondSlicedData} imageSize = {400}/>}/>
         <Header type = 'rotable' className = 'services-btn-next animated-component'/>
       </section>
   );

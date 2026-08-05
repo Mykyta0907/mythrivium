@@ -30,7 +30,6 @@ function AccordionItem({ title, content, custom }: AccordionItemProps) {
                           animate={ { height: "auto", opacity: 1 } } exit={ { height: 0, opacity: 0 } }
                           transition={ { duration: 0.3, ease: "easeInOut" } }>
                 <p className="accordion__content-txt">{ content }</p>
-                <p className="accordion__content-txt">{ content }</p>
               </motion.div>
           ) }
         </AnimatePresence>

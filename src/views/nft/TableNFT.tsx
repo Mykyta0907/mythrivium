@@ -4,7 +4,7 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { fadeUpCube } from "@/shared/styles/animationVariables";
+import { EASE_OUT, fadeUpCube } from "@/shared/styles/animationVariables";
 import Wrapper from "@/shared/ui/Wrapper";
 import Container from "@/shared/ui/Container";
 import Header from "@/widgets/header/Header";
@@ -22,7 +22,7 @@ function TableNFT({ arrayNft }: { arrayNft: NFTData[] }) {
   return (
       <Wrapper className = 'nft'>
         <motion.div className = 'first-cube' initial = {{ scale: 0.8, opacity: 0 }} animate = {{ scale: 1, opacity: 1 }}
-            transition = {{ duration: 0.8 }}>
+            transition = {{ duration: 0.8, ease: EASE_OUT }}>
           <motion.div className = 'twoD-art' variants = {fadeUpCube} initial = 'hidden' animate = 'visible'
               custom = {0}>
             <Image width = {150} height = {150} className = 'twoD-photo' src = {twoDArt.image} alt = 'art-nft'/>
