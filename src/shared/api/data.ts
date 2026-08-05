@@ -8,7 +8,9 @@ function toPlainObject<T>(value: unknown): T {
 
 async function getCollection(name: string) {
   const client = await connectToDatabase();
-  return client.db(process.env.MONGODB_DB).collection(name);
+  const dbName = process.env.MONGODB_DB;
+  if (!dbName) throw new Error("MONGODB_DB environment variable is not set");
+  return client.db(dbName).collection(name);
 }
 
 export async function getHomeData() {

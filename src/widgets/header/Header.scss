@@ -14,7 +14,8 @@
 
         .nav-link {
             font-size: 1rem;
-            color: darkgoldenrod;
+            color: $link-txt;
+            transition: color 0.25s $ease-out;
 
             &.active {
                 color: $active-link;
@@ -68,7 +69,8 @@
 
         .side-link {
             font-size: 1rem;
-            color: darkgoldenrod;
+            color: $link-txt;
+            transition: color 0.25s $ease-out;
 
             &.active {
                 color: $active-link;
@@ -126,6 +128,8 @@
             border: none;
             outline: none;
 
+            @include focus-ring;
+
             .side-bar-svg {
                 width: 22px;
                 height: 22px;
@@ -144,6 +148,10 @@
         background: none;
         border: none;
         outline: none;
+        position: relative;
+
+        @include focus-ring;
+        @include tap-target(-7px 0);
 
         .side-bar-btn-svg {
             width: 22px;
@@ -194,6 +202,8 @@
     height: 70px;
     background: none;
     border: none;
+
+    @include tap-target(-2px -17px);
 
     .services-btn-next-txt {
         font-size: 0.9rem;

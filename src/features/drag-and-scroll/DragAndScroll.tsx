@@ -10,18 +10,19 @@ import "./DragAndScroll.scss";
 function DragAndScroll({ children, type }: DragAndScrollPick) {
   const sliderRef = useRef<HTMLDivElement | null>( null );
   const [isDragging, setIsDragging] = useState( false );
-  const [startX, setStartX] = useState( 0 );
-  const [scrollLeft, setScrollLeft] = useState( 0 );
+  const [dragStart, setDragStart] = useState( 0 );
+  const [scrollStart, setScrollStart] = useState( 0 );
+  const isVertical = type === "rotated";
 
   const handleMouseDown = useCallback(
       (e: MouseEvent<HTMLDivElement>) => {
         if (!sliderRef.current) return;
 
         setIsDragging( true );
-        setStartX( e.pageX - sliderRef.current.offsetLeft );
-        setScrollLeft( sliderRef.current.scrollLeft );
+        setDragStart( isVertical ? e.pageY : e.pageX );
+        setScrollStart( isVertical ? sliderRef.current.scrollTop : sliderRef.current.scrollLeft );
       },
-      [],
+      [isVertical],
   );
 
   const handleMouseMove = useCallback(
@@ -30,15 +31,21 @@ function DragAndScroll({ children, type }: DragAndScrollPick) {
 
         e.preventDefault();
 
-        const x = e.pageX - sliderRef.current.offsetLeft;
-        const walk = (x - startX) * 1.5;
+        const point = isVertical ? e.pageY : e.pageX;
+        const walk = (point - dragStart) * 1.5;
 
-        sliderRef.current.scrollLeft = scrollLeft - walk;
+        if (isVertical) {
+          sliderRef.current.scrollTop = scrollStart - walk;
+        }
+        else {
+          sliderRef.current.scrollLeft = scrollStart - walk;
+        }
       },
       [
         isDragging,
-        startX,
-        scrollLeft,
+        dragStart,
+        scrollStart,
+        isVertical,
       ],
   );
   const handleMouseUp = () => setIsDragging( false );

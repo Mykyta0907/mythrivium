@@ -10,7 +10,12 @@ import React, { Suspense } from "react";
 import { ServiceData } from "@/shared/types/global";
 
 
-export default function SecondServiceList({ data }: { data: ServiceData[] }) {
+interface ServiceListProps {
+  data: ServiceData[];
+  imageSize: number;
+}
+
+export default function ServiceList({ data, imageSize }: ServiceListProps) {
   return (
       <Suspense fallback = {<Skeleton type = 'services'/>}>
         <List className = 'services-list'>
@@ -18,7 +23,8 @@ export default function SecondServiceList({ data }: { data: ServiceData[] }) {
               <motion.li key = {i} custom = {i} initial = 'hidden' animate = 'visible' variants = {slideDownStop}
                   className = {item.className || ""}>
                 {item.type === "image" && item.src && (
-                    <Image width = {400} height = {400} className = {item.imageClass} src = {item.src} alt = 'art'/>
+                    <Image width = {imageSize} height = {imageSize} className = {item.imageClass || ""} src = {item.src}
+                        alt = 'art'/>
                 )}
                 {item.type === "text" && item.content && (
                     <Container className = 'item-container'>

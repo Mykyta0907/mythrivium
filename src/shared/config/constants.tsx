@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 
-const aboutUsTxt = "We are a creative NFT studio specializing in crafting unique digital collections and art projects for blockchain platforms. Bringing together artists, developers, and marketers, we turn ideas into sought-after tokens that inspire and deliver value to their owners. Our expertise allows us to launch projects from concept to sale, providing full support at every stage of creation and promotion.";
-const ourTeamTxt = "Our team consists of professionals with experience in digital art, game design, marketing, and blockchain technologies. We value creativity, attention to detail, and a drive for innovation, while our collaborative work helps us find unique solutions for every project. Together, we create collections that stand out among thousands of others and become part of NFT industry history.";
-const ourMissionTxt = "Our mission is to unlock the potential of digital art and make NFTs accessible and valuable to a broad audience. We believe in the power of blockchain technology as a way to preserve and share creativity across the globe. By creating unique collections, we aim to inspire, build communities, and contribute to the growth of the decentralized art economy.";
+const aboutUsTxt = "Mythrivium is a digital art studio. We take NFT collections end to end — concept, artwork, smart contracts, launch — and we do it in house. No templates, no filler drops. Every project leaves with a reason to exist long after the mint closes.";
+const ourTeamTxt = "Artists, engineers and marketers who have been building on-chain since the first cycle. Small enough that everyone touches the work, senior enough that nothing needs doing twice. We argue about pixels, then we ship.";
+const ourMissionTxt = "Make digital ownership mean something again. We build collections that earn their place in a wallet, and communities that outlast the chart. Art first, hype never.";
 const socialIcons = [
    
   <svg key = 'social-icon-0' xmlns = 'http://www.w3.org/2000/svg' width = '200' height = '130' viewBox = '0 0 200 130' fill = 'none'>
@@ -160,7 +160,7 @@ const items = [
         <div className = 'content-item'>
           <h1 className = 'subheader-item'>About us</h1>
           <div className = 'description-item'>
-            <p className = 'first-title-item'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p>
+            <p className = 'title-item'>{aboutUsTxt}</p>
           </div>
         </div>
     ),
@@ -187,9 +187,9 @@ const items = [
     id: 5,
     content: (
         <div className = 'content-item'>
-          <h1 className = 'subheader-item'>Our team</h1>
+          <h2 className = 'subheader-item'>Our team</h2>
           <div className = 'description-item'>
-            <p className = 'title-item'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p>
+            <p className = 'title-item'>{ourTeamTxt}</p>
           </div>
         </div>
     ),
@@ -199,9 +199,9 @@ const items = [
     id: 6,
     content: (
         <div className = 'last-content-item'>
-          <h1 className = 'subheader-item'>Our mission</h1>
+          <h2 className = 'subheader-item'>Our mission</h2>
           <div className = 'description-item'>
-            <p className = 'first-title-item'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat</p>
+            <p className = 'title-item'>{ourMissionTxt}</p>
           </div>
         </div>
     ),

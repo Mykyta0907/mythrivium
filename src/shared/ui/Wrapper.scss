@@ -153,7 +153,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: 1rem;
-                z-index: 1;
+                z-index: $z-content;
 
                 .kittens-l-txt {
                     font-size: 24px;
@@ -250,7 +250,7 @@
     .look-more-txt {
         font-size: 13px;
         font-style: italic;
-        color: darkgoldenrod;
+        color: $link-txt;
     }
 }
 
@@ -673,6 +673,11 @@
             background: none;
             border: none;
             outline: none;
+            position: relative;
+
+            @include focus-ring;
+            @include tap-target(-12px);
+            @include animation.button-feedback;
 
             @media screen and ($mobile-layout <= width <= $notebook-layout-breakpoint){
                 width: 20px;
@@ -778,12 +783,4 @@
     }
 }
 
-.streaming-screen{
-    width: 100%;
-    height: 100%;
-
-    .streaming-hr{
-        @include animation.streaming-hr;
-    }
-}
 
