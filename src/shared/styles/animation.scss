@@ -71,6 +71,7 @@
 
 @mixin splash-hr {
     width: 0;
+    color: #AA7F12;
     height: 1px;
     animation: hr 1.5s forwards $ease-out;
 }
