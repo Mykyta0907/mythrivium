@@ -12,6 +12,8 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 - **Form Handling**: [React Hook Form](https://react-hook-form.com/) with [Zod](https://zod.dev/) validation
 - **Mailing**: [Nodemailer](https://nodemailer.com/)
 - **Media Hosting**: [Cloudinary](https://cloudinary.com/)
+- **Testing**: [Jest](https://jestjs.io/) with [Testing Library](https://testing-library.com/)
+- **Containers**: [Docker](https://www.docker.com/), for a local production build
 
 ## 📦 Pages
 
@@ -27,7 +29,7 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 ### Prerequisites
 
-- Node.js 22 or later
+- Node.js 22 or later (CI and Docker use 24)
 - pnpm 12
 - MongoDB with the `home`, `services`, `nft`, `jobs` and `gallery` collections
 - Gmail account with an app password, for the contact form
@@ -64,6 +66,27 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 5. **Open the app**: [http://localhost:3000](http://localhost:3000).
 
+## 🐳 Docker
+
+Runs a production build locally, without Node.js or pnpm on the host. It needs Docker running and the same `.env.local`.
+
+```bash
+docker compose up --build
+```
+
+Open [http://localhost:3000](http://localhost:3000). Stop `pnpm dev` first, both use port 3000.
+
+- `docker compose up -d`: start in the background.
+- `docker compose logs -f web`: follow the logs.
+- `docker compose down`: stop and remove the container.
+
+Rebuild with `--build` after changing code, dependencies or `NEXT_PUBLIC_BASE_URL`.
+
+- The build reads the database, so `MONGODB_URI` must be reachable while building.
+- `NEXT_PUBLIC_BASE_URL` is written into the client bundle at build time. Keep it `http://localhost:3000`, otherwise the contact form posts to another site.
+- `.env.local` is passed to the build as a secret and to the container at run time. It is not copied into the image.
+- The contact form in the container sends real email.
+
 ## 📂 Project Structure
 
 The codebase follows [Feature-Sliced Design](https://feature-sliced.design/). Each layer may only
@@ -88,7 +111,7 @@ A new gallery collection needs a document in the `gallery` collection and its sl
 
 - `pnpm dev`: fixes lint errors, then starts the development server.
 - `pnpm build`: production build. It reads the database.
-- `pnpm start`: starts the production server.
+- `pnpm start`: starts the production server. Next.js may warn because of `output: "standalone"`; Docker runs `node server.js` instead.
 - `pnpm lint:fix`: runs ESLint and fixes what it can.
 - `pnpm test`: runs Jest. Add `--coverage` for the coverage report.
 - `pnpm exec tsc --noEmit`: type check.
@@ -98,3 +121,7 @@ GitLab CI (`.gitlab-ci.yml`) runs the type check, ESLint and the tests with cove
 ## 🚢 Deployment
 
 The site is deployed on Vercel: a push to `main` goes to production. Work in `dev` and bring changes into `main` through a merge request.
+
+Vercel builds from the source and does not use the `Dockerfile`. Environment variables for production are set in the Vercel project.
+
+When updating Node.js or pnpm, change the version in both `Dockerfile` and `.gitlab-ci.yml`.
