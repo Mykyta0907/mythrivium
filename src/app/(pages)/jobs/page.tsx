@@ -1,4 +1,5 @@
-import JobsBase from "@/views/jobs/JobsBase";
+import { ogImage } from "@/shared/config/metadata";
+import JobsView from "@/views/jobs/JobsView";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getJobsData } from "@/shared/api/data";
@@ -7,38 +8,21 @@ import { getJobsData } from "@/shared/api/data";
 export const revalidate = 5000;
 
 export const metadata: Metadata = {
-  title: "Jobs | Mythrivium",
-  description:
-      "Join Mythrivium and help shape the future of NFTs. Explore open positions, grow your career, and build innovative digital experiences with our creative team.",
-  keywords: [
-    "Mythrivium jobs",
-    "NFT careers",
-    "crypto art jobs",
-    "blockchain studio hiring",
-    "Mythrivium team",
-  ],
+  title: "Work | Mythrivium",
+  description: "NFT collections made by the Mythrivium studio.",
   openGraph: {
-    title: "Work at Mythrivium | NFT Careers",
-    description:
-        "We’re hiring! Be part of the Mythrivium team and redefine the NFT world through creativity, technology, and collaboration.",
+    title: "Work | Mythrivium",
+    description: "NFT collections made by the Mythrivium studio.",
     siteName: "Mythrivium",
     type: "website",
     url: "https://mythrivium.vercel.app/jobs",
-    images: [
-      {
-        url: "/logo/logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Mythrivium Careers – Join the Team",
-      },
-    ],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: "Work by Mythrivium" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Join Mythrivium | NFT Careers & Jobs",
-    description:
-        "Explore career opportunities at Mythrivium — a next-gen NFT studio creating digital experiences for the future.",
-    images: ["/logo/og-image.png"],
+    title: "Work | Mythrivium",
+    description: "NFT collections made by the Mythrivium studio.",
+    images: [ogImage],
   },
   robots: {
     index: true,
@@ -47,9 +31,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mythrivium.vercel.app"),
 };
 
+
 export default async function Jobs() {
   const jobs = await getJobsData();
   if (!jobs) return notFound();
 
-  return <JobsBase jobsData = {jobs}/>;
+  return <JobsView jobsData = {jobs}/>;
 }

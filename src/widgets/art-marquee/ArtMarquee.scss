@@ -1,0 +1,43 @@
+.marquee {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    overflow: hidden;
+    padding-block: var(--space-4);
+
+    &__track {
+        display: flex;
+        width: max-content;
+        animation: marquee 40s linear infinite;
+    }
+
+    &__copy {
+        display: flex;
+        gap: var(--space-2);
+        padding-right: var(--space-2);
+
+        li {
+            width: min(70vw, 28rem);
+        }
+    }
+
+    &__toggle {
+        justify-self: start;
+    }
+
+    &--paused &__track {
+        animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__toggle {
+            display: none;
+        }
+    }
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}

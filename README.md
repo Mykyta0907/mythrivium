@@ -13,23 +13,24 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 - **Mailing**: [Nodemailer](https://nodemailer.com/)
 - **Media Hosting**: [Cloudinary](https://cloudinary.com/)
 
-## 📦 Key Features
+## 📦 Pages
 
-- **Dynamic NFT Showcase**: Explore various NFT collections including 2D generative art, animated NFTs, and 3D rotatable tokens.
-- **Service Listings**: Detailed information about studio services (Art creation, Development, Marketing).
-- **Job Opportunities**: Explore career openings within the studio.
-- **Contact Form**: Direct communication channel using SMTP (Nodemailer).
-- **Adaptive Design**: Fully responsive UI with specific layouts for mobile and desktop.
-- **Advanced Animations**: Smooth transitions and interactive elements powered by Framer Motion.
+- `/`: hero artwork and an artwork marquee.
+- `/services`: studio services.
+- `/nft`: kinds of NFT work.
+- `/jobs`: collections made by the studio.
+- `/jobs/[slug]`: the gallery of one collection.
+- `/about`: the studio.
+- `/contacts`: contact form, sent by email through `POST /api/contacts`.
 
 ## 🛠️ Getting Started
 
 ### Prerequisites
 
-- Node.js 20.x or later
-- MongoDB instance (local or Atlas)
-- Email account for SMTP (Gmail recommended)
-- Cloudinary account
+- Node.js 22 or later
+- pnpm 12
+- MongoDB with the `home`, `services`, `nft`, `jobs` and `gallery` collections
+- Gmail account with an app password, for the contact form
 
 ### Installation
 
@@ -41,53 +42,59 @@ Mythrivium is a creative NFT studio specializing in crafting unique digital coll
 
 2. **Install dependencies**:
    ```bash
-   npm install
+   pnpm install
    ```
 
-3. **Environment Variables**:
-   Create a `.env` file in the root directory and add the following:
+3. **Environment variables**: create `.env.local` in the root directory.
    ```env
    MONGODB_URI=your_mongodb_connection_string
-   MONGODB_DB=mythrivium
+   MONGODB_DB=data
+   NEXT_PUBLIC_BASE_URL=http://localhost:3000
    EMAIL_USER=your_email@gmail.com
    EMAIL_PASSWORD=your_app_specific_password
-   CLOUDINARY_URL=your_cloudinary_url
    ```
+   `MONGODB_DB` must name an existing database: a wrong name gives no error, and the pages that read data show "not found".
+
+   `src/shared/api/cloudinary.ts` reads `CLOUDINARY_CLOUDINARY_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`. No page imports it.
 
 4. **Run the development server**:
    ```bash
-   npm run dev
+   pnpm dev
    ```
 
-5. **Open the app**:
-   Navigate to [http://localhost:3000](http://localhost:3000).
+5. **Open the app**: [http://localhost:3000](http://localhost:3000).
 
 ## 📂 Project Structure
 
 The codebase follows [Feature-Sliced Design](https://feature-sliced.design/). Each layer may only
-import from the layers below it (`app` → `views` → `widgets` → `features` → `entities` → `shared`).
+import from the layers below it (`app` → `views` → `widgets` → `shared`).
 
-- `src/app/`: Next.js App Router (routes, layouts, API routes).
-- `src/views/`: Page-level compositions rendered directly by `app/**/page.tsx` (e.g. `HomeBase`, `JobsDesktop`).
-- `src/widgets/`: Self-contained composite UI blocks assembled from features/entities (`Header`, `Footer`, the contact form, banners).
-- `src/features/`: Reusable interactive functionality (accordion, drag-and-scroll, page navigation, the job pop-up).
-- `src/entities/`: Business-entity display building blocks (job/NFT/service cards and lists).
-- `src/shared/`: Business-agnostic, reusable primitives and infrastructure:
-  - `shared/ui/`: UI kit (`Button`, `Container`, `List`, `Skeleton`, `Wrapper`, ...).
-  - `shared/hooks/`: Custom React hooks.
-  - `shared/lib/`: Pure utility functions.
-  - `shared/api/`: External service access (MongoDB, Cloudinary).
-  - `shared/schemas/`: Zod validation schemas.
-  - `shared/styles/`: Global SCSS variables, mixins, and animation variants.
-  - `shared/types/`: TypeScript interfaces and type definitions.
-  - `shared/config/`: Static data and configuration.
+- `src/app/`: routes, layout and the API route.
+- `src/views/`: page compositions rendered by `app/**/page.tsx`.
+- `src/widgets/`: header, footer, contact form, artwork marquee, loading screen.
+- `src/shared/`:
+  - `api/`: MongoDB and Cloudinary access.
+  - `config/`: static texts, navigation, gallery slugs, metadata.
+  - `lib/`: pure helpers.
+  - `schemas/`: Zod schemas.
+  - `types/`: data types.
+  - `ui/`: call-to-action band and motion wrappers.
+
+Design tokens are CSS variables in `src/app/globals.scss`.
+
+A new gallery collection needs a document in the `gallery` collection and its slug in `gallerySlugs` (`src/shared/config/constants.tsx`).
 
 ## 📜 Scripts
 
-- `npm run dev`: Starts development server with linting.
-- `npm run build`: Builds the application for production.
-- `npm run start`: Starts the production server.
-- `npm run lint:fix`: Runs ESLint and fixes auto-fixable issues.
-- `npx tsc --noEmit`: Performs TypeScript type checking.
+- `pnpm dev`: fixes lint errors, then starts the development server.
+- `pnpm build`: production build. It reads the database.
+- `pnpm start`: starts the production server.
+- `pnpm lint:fix`: runs ESLint and fixes what it can.
+- `pnpm test`: runs Jest. Add `--coverage` for the coverage report.
+- `pnpm exec tsc --noEmit`: type check.
 
+GitLab CI (`.gitlab-ci.yml`) runs the type check, ESLint and the tests with coverage.
 
+## 🚢 Deployment
+
+The site is deployed on Vercel: a push to `main` goes to production. Work in `dev` and bring changes into `main` through a merge request.

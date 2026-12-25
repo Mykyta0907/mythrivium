@@ -1,0 +1,30 @@
+.hero {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+    padding-block: var(--space-5);
+
+    h1 {
+        font-size: var(--step-4);
+    }
+
+    &__text {
+        display: grid;
+        gap: var(--space-3);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+    }
+
+    @media (min-width: 75rem) {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--space-5);
+
+        h1 {
+            font-size: var(--step-3);
+        }
+    }
+}

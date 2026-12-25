@@ -1,4 +1,5 @@
-import BaseServices from "@/views/services/BaseServices";
+import { ogImage } from "@/shared/config/metadata";
+import ServicesView from "@/views/services/ServicesView";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getServicesData } from "@/shared/api/data";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     url: "https://mythrivium.vercel.app/services",
     images: [
       {
-        url: "/logo/logo.png",
+        url: ogImage,
         width: 1200,
         height: 630,
         alt: "Mythrivium Studio NFT Services",
@@ -45,5 +46,5 @@ export default async function Services() {
 
   if (!services) return notFound();
 
-  return <BaseServices servicesData = {services}/>;
+  return <ServicesView servicesData = {services}/>;
 }

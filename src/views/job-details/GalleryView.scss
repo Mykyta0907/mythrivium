@@ -1,0 +1,42 @@
+.gallery {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-4) var(--space-6);
+
+    &__text {
+        display: grid;
+        gap: var(--space-3);
+        justify-items: start;
+        align-content: start;
+    }
+
+    &__art {
+        display: grid;
+        gap: var(--space-2);
+        align-content: start;
+    }
+
+    &__pager {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--space-2);
+        grid-column: 1 / -1;
+    }
+
+    @media (min-width: 48rem) {
+        &__art {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (min-width: 75rem) {
+        grid-template-columns: 4fr 8fr;
+
+        &__text {
+            position: sticky;
+            top: 6rem;
+            align-self: start;
+        }
+    }
+}

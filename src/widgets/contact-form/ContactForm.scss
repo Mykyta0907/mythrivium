@@ -1,0 +1,52 @@
+.contact-form {
+    display: grid;
+    gap: var(--space-1);
+
+    label {
+        font-weight: 700;
+    }
+
+    input:not([type="checkbox"]),
+    textarea {
+        width: 100%;
+        min-height: 3rem;
+        padding: var(--space-1) var(--space-2);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--surface);
+        margin-bottom: var(--space-1);
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    [aria-invalid="true"] {
+        border-color: var(--error);
+    }
+
+    &__check {
+        display: flex;
+        align-items: center;
+        gap: var(--space-1);
+        min-height: 2.75rem;
+
+        input {
+            width: 1.25rem;
+            height: 1.25rem;
+            accent-color: var(--accent);
+        }
+    }
+
+    .button {
+        justify-self: start;
+    }
+
+    &__error {
+        color: var(--error);
+    }
+
+    &__success {
+        color: var(--success);
+    }
+}

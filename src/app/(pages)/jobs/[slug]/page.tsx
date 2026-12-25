@@ -1,4 +1,4 @@
-import BasePopUp from "@/views/job-details/BasePopUp";
+import GalleryView from "@/views/job-details/GalleryView";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getGalleryItem } from "@/shared/api/data";
@@ -34,5 +34,5 @@ export default async function JobId({ params }: Props) {
   const popUp = await getGalleryItem(decodedSlug);
   if (!popUp) return notFound();
 
-  return <BasePopUp foundItem = {popUp}/>;
+  return <GalleryView item = {popUp} slug = {decodedSlug}/>;
 }

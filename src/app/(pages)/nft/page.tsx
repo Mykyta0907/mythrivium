@@ -1,4 +1,5 @@
-import BaseNFT from "@/views/nft/BaseNFT";
+import { ogImage } from "@/shared/config/metadata";
+import NftView from "@/views/nft/NftView";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { getNftData } from "@/shared/api/data";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     url: "https://mythrivium.vercel.app/nft",
     images: [
       {
-        url: "/logo/logo.png",
+        url: ogImage,
         width: 1200,
         height: 630,
         alt: "Mythrivium NFT Collection",
@@ -46,5 +47,5 @@ export default async function NFT() {
 
   if (!nft) return notFound();
 
-  return <BaseNFT nftData = {nft}/>;
+  return <NftView nftData = {nft}/>;
 }
