@@ -1,0 +1,13 @@
+services:
+  web:
+    build:
+      context: .
+      secrets:
+        - env
+    env_file: .env.local
+    ports:
+      - "3000:3000"
+
+secrets:
+  env:
+    file: .env.local
