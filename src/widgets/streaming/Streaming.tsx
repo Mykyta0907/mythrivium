@@ -1,10 +1,10 @@
-import Wrapper from "@/shared/ui/Wrapper";
+import "./Streaming.scss";
 
 
 export default function Streaming() {
   return (
-      <Wrapper className="streaming-screen">
-        <hr className="streaming-hr"/>
-      </Wrapper>
+      <div className="wrap streaming-screen" role="status" aria-label="Loading">
+        <hr/>
+      </div>
   );
 }

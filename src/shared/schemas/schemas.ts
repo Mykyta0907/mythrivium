@@ -8,7 +8,7 @@ export const formSchema = z.object({
   .trim()
   .min(5, "Message should be at least 5 characters"),
   checkBox: z.boolean().refine(val => val === true, {
-    message: "Select chekBox",
+    message: "Please confirm you’re not a robot",
   }),
 });
 

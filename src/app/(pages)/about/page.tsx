@@ -1,4 +1,5 @@
-import AboutBase from "@/views/about/AboutBase";
+import { ogImage } from "@/shared/config/metadata";
+import AboutView from "@/views/about/AboutView";
 import { Metadata } from "next";
 
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
     url: "https://mythrivium.vercel.app/about",
     images: [
       {
-        url: "/logo/logo.png",
+        url: ogImage,
         width: 1200,
         height: 630,
         alt: "About Mythrivium NFT Studio",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     title: "About Mythrivium | NFT Studio & Digital Art Innovators",
     description:
         "Meet Mythrivium — the NFT studio helping creators and brands craft the future of digital art and blockchain experiences.",
-    images: ["/logo/og-image.png"],
+    images: [ogImage],
   },
   robots: {
     index: true,
@@ -45,5 +46,5 @@ export const metadata: Metadata = {
 
 
 export default function About() {
-  return <AboutBase/>;
+  return <AboutView/>;
 }

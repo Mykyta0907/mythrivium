@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
+import { Bricolage_Grotesque, Montserrat } from "next/font/google";
 import Script from "next/script";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import SplashLayout from "@/widgets/splash/SplashLayout";
+import { logoIcon, logoMark } from "@/shared/config/constants";
+import { ogImage } from "@/shared/config/metadata";
+import MotionProvider from "@/shared/ui/MotionProvider";
+import SiteHeader from "@/widgets/site-header/SiteHeader";
+import SiteFooter from "@/widgets/site-footer/SiteFooter";
 import "./globals.scss";
 
 
-import { Metadata } from "next";
-
+const body = Montserrat({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: "Mythrivium",
@@ -20,10 +26,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Mythrivium Team" }],
   metadataBase: new URL("https://mythrivium.vercel.app"),
   icons: {
-    icon: "https://res.cloudinary.com/dvcngotdn/image/upload/v1770750663/logo_ipbkr0.png",
-    shortcut: "https://res.cloudinary.com/dvcngotdn/image/upload/v1770750663/logo_ipbkr0.png",
-    apple: "https://res.cloudinary.com/dvcngotdn/image/upload/v1770750663/logo_ipbkr0.png",
-
+    icon: logoMark,
+    shortcut: logoMark,
+    apple: logoIcon,
   },
 
   openGraph: {
@@ -34,7 +39,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://res.cloudinary.com/dvcngotdn/image/upload/v1770750663/logo_ipbkr0.png",
+        url: ogImage,
         width: 1200,
         height: 630,
         alt: "Mythrivium NFT Studio",
@@ -51,11 +56,13 @@ export const viewport = "width=device-width, initial-scale=1";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-      <html lang="uk">
+      <html lang="en" data-scroll-behavior="smooth" className={ `${ body.variable } ${ display.variable }` }>
       <body>
-      <SplashLayout>
-        { children }
-      </SplashLayout>
+      <MotionProvider>
+        <SiteHeader/>
+        <main>{ children }</main>
+        <SiteFooter/>
+      </MotionProvider>
       <Script src="https://www.googletagmanager.com/gtag/js?id=G-PHDR7GW24R" strategy="afterInteractive"/>
       <Script id="google-analytics" strategy="afterInteractive">
         { `

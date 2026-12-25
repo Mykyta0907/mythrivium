@@ -1,4 +1,5 @@
-import ContactsBase from "@/views/contacts/ContactsBase";
+import { ogImage } from "@/shared/config/metadata";
+import ContactsView from "@/views/contacts/ContactsView";
 
 
 export const metadata = {
@@ -21,7 +22,7 @@ export const metadata = {
         url: "https://mythrivium.vercel.app/contacts",
         images: [
             {
-                url: "/logo/logo.png",
+                url: ogImage,
                 width: 1200,
                 height: 630,
                 alt: "Contact Mythrivium NFT Studio",
@@ -33,7 +34,7 @@ export const metadata = {
         title: "Contact Mythrivium | NFT Studio Support & Partnerships",
         description:
             "Connect with Mythrivium for NFT services, collaborations, or help with your digital art projects.",
-        images: ["/logo/logo.png"],
+        images: [ogImage],
     },
     robots: {
         index: true,
@@ -44,6 +45,6 @@ export const metadata = {
 
 
 export default function Contacts () {
-    return <ContactsBase/>;
+    return <ContactsView/>;
 
 }

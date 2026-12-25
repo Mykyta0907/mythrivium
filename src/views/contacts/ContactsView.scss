@@ -1,0 +1,15 @@
+.contacts {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+    padding-block: var(--space-5) var(--space-6);
+
+    &__main {
+        display: grid;
+        gap: var(--space-3);
+    }
+
+    @media (min-width: 48rem) {
+        grid-template-columns: 1fr 1fr;
+    }
+}

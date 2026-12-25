@@ -1,0 +1,21 @@
+.services {
+    &__list {
+        width: 100%;
+
+        li {
+            padding-block: var(--space-1);
+            border-bottom: 1px solid var(--surface);
+            font-size: var(--step-1);
+        }
+    }
+
+    &__art {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-2);
+
+        li:first-child:nth-last-child(odd) {
+            grid-column: 1 / -1;
+        }
+    }
+}

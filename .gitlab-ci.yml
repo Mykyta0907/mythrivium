@@ -1,0 +1,26 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+verify:
+  image: node:24
+  variables:
+    NEXT_TELEMETRY_DISABLED: "1"
+  before_script:
+    - npm install --global pnpm@12.30.1
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm exec next typegen
+    - pnpm exec tsc --noEmit
+    - pnpm exec eslint .
+    - pnpm test --coverage
+  coverage: '/All files[^|]*\|[^|]*\|[^|]*\|[^|]*\|\s*([\d.]+)/'
+  artifacts:
+    when: always
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage/cobertura-coverage.xml

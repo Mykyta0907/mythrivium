@@ -1,6 +1,3 @@
-import type { ReactNode } from "react";
-
-
 interface HomeData {
   _id: string;
   image: string;
@@ -34,18 +31,7 @@ interface ServiceData {
   content?: string[];
 }
 
-type SplashProps = {
-  children: ReactNode;
-  delay?: number;
-}
-
-type SkeletonProps = {
-  type: string;
-};
-
-
 export type {
-  SplashProps, SkeletonProps,
   HomeData,
   NFTData,
   JobData,
