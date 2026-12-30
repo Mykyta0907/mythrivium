@@ -118,7 +118,7 @@ A new gallery collection needs a document in the `gallery` collection and its sl
 
 GitLab CI (`.gitlab-ci.yml`) runs the type check, ESLint and the tests with coverage.
 
-## 🚢 Deployments
+## 🚢 Deployment
 
 The site is deployed on Vercel: a push to `main` goes to production. Work in `dev` and bring changes into `main` through a merge request.
 
